@@ -1,314 +1,116 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
-
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NXGM4GVZP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-7NXGM4GVZP');
-</script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7NXGM4GVZP"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>利用規約・免責事項｜ダイヤグラム作成ツール｜スジ屋</title>
-<link rel="icon" href="image/001.png" type="image/png">
-
-<style>
-/* ===== THEMES (共通統一スタイル) ===== */
-:root {
-  --accent: #0056b3; 
-  --accent-dim: rgba(0, 86, 179, 0.1);
-}
-[data-theme="dark"] {
-  --bg: #121212; --bg2: #1e1e1e; --bg3: #2d2d2d; --bg4: #3d3d3d;
-  --accent: #4f8ef5; --accent-dim: rgba(79,142,245,0.15);
-  --text: #ffffff; --text2: #aaaaaa; --text3: #777777;
-  --border: #333333; --border2: #444444;
-}
-[data-theme="light"] {
-  --bg: #f8fafc; --bg2: #ffffff; --bg3: #f1f5f9; --bg4: #e2e8f0;
-  --accent: #0056b3; --accent-dim: rgba(0,86,179,0.08);
-  --text: #222222; --text2: #555555; --text3: #888888;
-  --border: #dddddd; --border2: #cccccc;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
-button, input, select { appearance: none; -webkit-appearance: none; }
-
-body { 
-  background: var(--bg); color: var(--text); 
-  font-family: 'Noto Sans JP', "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; 
-  min-height: 100vh; overflow-x: hidden; line-height: 1.6; font-size: 16px;
-  transition: background 0.2s, color 0.2s;
-  display: flex; flex-direction: column;
-}
-
-/* ===== HEADER ===== */
-header {
-  background-color: var(--bg2); height: 70px; padding: 0 4%;
-  display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 2px solid var(--accent); position: fixed; width: 100%;
-  top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-.logo {
-  text-decoration: none; color: var(--accent); font-size: clamp(16px, 2vw, 22px);
-  font-weight: 700; line-height: 1.2; display: flex; align-items: center; gap: 10px;
-}
-.logo-mark {
-  width: 32px; height: 32px; border: 2px solid var(--accent);
-  display: flex; align-items: center; justify-content: center;
-}
-.logo-mark svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; }
-.logo span {
-  display: block; font-size: clamp(10px, 1.2vw, 12px); color: var(--text2);
-  margin-top: 2px; font-weight: 600;
-}
-
-.header-links { display: flex; gap: 24px; align-items: center; }
-.header-links a {
-  text-decoration: none; color: var(--text); font-size: 15px; font-weight: 700;
-  transition: 0.2s; padding-bottom: 5px; border-bottom: 3px solid transparent;
-}
-.header-links a:hover, .header-links a.active { color: var(--accent); border-color: var(--accent); }
-
-.theme-group { display: flex; gap: 8px; margin-left: 10px; padding-left: 20px; border-left: 1px solid var(--border2); }
-.theme-dot { width: 22px; height: 22px; border: 2px solid var(--border2); cursor: pointer; transition: 0.2s; }
-.theme-dot:hover, .theme-dot.active { border-color: var(--accent); }
-.theme-dot[data-t="dark"] { background: #121212; }
-.theme-dot[data-t="light"] { background: #ffffff; }
-
-.hamburger {
-  display: none; flex-direction: column; justify-content: center; align-items: center;
-  width: 44px; height: 44px; cursor: pointer; gap: 6px; background: none; border: none;
-}
-.hamburger span {
-  display: block; width: 28px; height: 3px; background: var(--accent);
-  transition: all 0.3s ease; transform-origin: center;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-
-.mobile-nav {
-  display: none; position: fixed; top: 70px; left: 0; width: 100%;
-  background: var(--bg2); border-bottom: 2px solid var(--accent);
-  z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,0.1); flex-direction: column; padding: 10px 0;
-}
-.mobile-nav a {
-  text-decoration: none; color: var(--text); font-size: 16px; font-weight: 700;
-  padding: 16px 6%; border-left: 4px solid transparent; transition: all 0.2s;
-}
-.mobile-nav a.active, .mobile-nav a:hover { color: var(--accent); border-left-color: var(--accent); background: var(--bg3); }
-
-/* ===== MAIN CONTENT ===== */
-main { max-width: 900px; margin: 120px auto 60px; padding: 0 4%; flex: 1; }
-
-h1 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin-bottom: 30px; border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
-h2 { font-size: 20px; font-weight: 700; margin: 40px 0 20px; padding-left: 12px; border-left: 5px solid var(--accent); color: var(--text); }
-
-p { margin-bottom: 16px; color: var(--text2); font-weight: 500; text-align: justify; }
-ul { margin-bottom: 24px; padding-left: 24px; color: var(--text2); }
-li { margin-bottom: 8px; font-weight: 500; }
-
-/* ========================================================
-   FOOTER (おおいた地域交通見える化ボード完全統一デザイン)
-   ======================================================== */
-.site-footer { 
-  background-color: #eeeeee; 
-  color: var(--text); 
-  padding: 60px 5% 20px; 
-  border-top: 1px solid var(--border); 
-  margin-top: 80px; 
-}
-/* ダークモードの時も違和感がないように背景色を追従 */
-[data-theme="dark"] .site-footer { 
-  background-color: #1e1e1e; 
-  border-top-color: var(--border);
-}
-
-.footer-container { max-width: 1200px; margin: 0 auto; }
-
-/* 見える化ボード仕様のグリッドシステム */
-.footer-grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-  gap: 40px; 
-  margin-bottom: 40px; 
-}
-
-/* 見える化ボード仕様の見出しスタイル */
-.footer-col h4 { 
-  font-size: 16px; 
-  font-weight: 700; 
-  margin-bottom: 20px; 
-  border-bottom: 2px solid var(--accent); 
-  padding-bottom: 10px; 
-  color: var(--accent); 
-  display: inline-block; 
-}
-
-.footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 10px; }
-
-/* 見える化ボード仕様のホバー時スライドアニメーション */
-.footer-col ul li a { 
-  color: var(--text); 
-  text-decoration: none; 
-  font-size: 14px; 
-  font-weight: 500; 
-  transition: 0.2s; 
-  display: inline-block;
-}
-.footer-col ul li a:hover { 
-  color: var(--accent); 
-  padding-left: 5px; /* マウスを乗せると少し右にズレる演出 */
-}
-
-/* フッターボトムライン */
-.footer-bottom { 
-  text-align: center; 
-  border-top: 1px solid var(--border); 
-  padding-top: 20px; 
-  font-size: 12px; 
-  color: var(--text3); 
-}
-
-/* レスポンシブ対応 */
-@media (max-width: 768px) {
-  .header-links { display: none; }
-  .hamburger { display: flex; }
-  main { margin-top: 100px; }
-  
-  .site-footer { padding: 40px 6% 16px; margin-top: 50px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .footer-col h4 { font-size: 14px; margin-bottom: 12px; }
-  .footer-col ul li a { font-size: 13px; }
-  .footer-bottom { font-size: 11px; padding-top: 14px; }
-}
-
-@media (max-width: 375px) {
-  .footer-grid { grid-template-columns: 1fr; }
-}
-</style>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-</head>
+<link href="image/001.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="css/terms.css" rel="stylesheet"/><style>#open-source-licenses{margin-top:42px;padding-top:18px;border-top:2px solid var(--accent)}#open-source-licenses h3{margin-top:24px;color:var(--accent)}#open-source-licenses details{margin:10px 0 20px;border:1px solid var(--border2);background:var(--bg2);padding:10px 12px}#open-source-licenses summary{cursor:pointer;font-weight:700}#open-source-licenses pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text2);margin-top:12px}</style></head>
 <body data-theme="light">
-
 <header>
-  <a href="index.html" class="logo">
-    <div class="logo-mark"><svg viewBox="0 0 16 16"><polyline points="2,12 5,8 8,10 11,5 14,7"/><line x1="2" y1="14" x2="14" y2="14"/></svg></div>
-    <div>スジ屋<span>ダイヤグラム作成ツール</span></div>
-  </a>
-  <div class="header-links">
-    <a href="index.html">ホーム</a>
-    <a href="diagram_fixed.html">ダイヤエディタ</a>
-    <a href="manual.html">マニュアル・Q&A</a>
-    <a href="terms.html" class="active">利用規約・免責事項</a>
-    <div class="theme-group" id="themeGroup">
-      <div class="theme-dot" data-t="dark" title="ダークモード" onclick="setTheme('dark')"></div>
-      <div class="theme-dot" data-t="light" title="ライトモード" onclick="setTheme('light')"></div>
-    </div>
-  </div>
-  <button class="hamburger" id="hamburgerBtn">
-    <span></span><span></span><span></span>
-  </button>
+<a class="logo" href="index.html">
+<div class="logo-mark"><svg viewbox="0 0 16 16"><polyline points="2,12 5,8 8,10 11,5 14,7"></polyline><line x1="2" x2="14" y1="14" y2="14"></line></svg></div>
+<div>スジ屋<span>ダイヤグラム作成ツール</span></div>
+</a>
+<div class="header-links">
+<a href="index.html">ホーム</a>
+<a href="diagram_fixed.html">ダイヤエディタ</a>
+<a href="manual.html">マニュアル・Q&amp;A</a>
+<a class="active" href="terms.html">利用規約・免責事項</a>
+<div class="theme-group" id="themeGroup">
+<div class="theme-dot" data-t="dark" onclick="setTheme('dark')" title="ダークモード"></div>
+<div class="theme-dot" data-t="light" onclick="setTheme('light')" title="ライトモード"></div>
+</div>
+</div>
+<button class="hamburger" id="hamburgerBtn">
+<span></span><span></span><span></span>
+</button>
 </header>
-
 <nav class="mobile-nav" id="mobileNav">
-  <a href="index.html">ホーム</a>
-  <a href="diagram_fixed.html">ダイヤエディタ</a>
-  <a href="manual.html">マニュアル・Q&A</a>
-  <a href="terms.html" class="active">利用規約・免責事項</a>
-  <div style="padding: 16px 6%; display:flex; gap:10px; border-top: 1px solid var(--border2); margin-top: 10px;">
-    <span style="font-size:14px; font-weight:bold; color:var(--text2);">テーマ切替:</span>
-    <div class="theme-dot" data-t="dark" onclick="setTheme('dark')" style="border-color:var(--text);"></div>
-    <div class="theme-dot" data-t="light" onclick="setTheme('light')" style="border-color:var(--text);"></div>
-  </div>
+<a href="index.html">ホーム</a>
+<a href="diagram_fixed.html">ダイヤエディタ</a>
+<a href="manual.html">マニュアル・Q&amp;A</a>
+<a class="active" href="terms.html">利用規約・免責事項</a>
+<div style="padding: 16px 6%; display:flex; gap:10px; border-top: 1px solid var(--border2); margin-top: 10px;">
+<span style="font-size:14px; font-weight:bold; color:var(--text2);">テーマ切替:</span>
+<div class="theme-dot" data-t="dark" onclick="setTheme('dark')" style="border-color:var(--text);"></div>
+<div class="theme-dot" data-t="light" onclick="setTheme('light')" style="border-color:var(--text);"></div>
+</div>
 </nav>
-
 <main>
-  <h1>利用規約・免責事項</h1>
-  <p>当サイト（ダイヤグラム作成ツール｜スジ屋）をご利用いただくにあたり、以下の規約および免責事項を必ずお読みください。本サイトを利用された場合、これらの内容に同意したものとみなします。</p>
+<h1>利用規約・免責事項</h1>
+<p>当サイト（ダイヤグラム作成ツール｜スジ屋）をご利用いただくにあたり、以下の規約および免責事項を必ずお読みください。本サイトを利用された場合、これらの内容に同意したものとみなします。</p>
+<h2>1. 免責事項</h2>
+<p>本サイトの情報を利用したこと、あるいは利用できなかったことにより生じたいかなる損害（直接的・間接的を問わず）、トラブル、不利益等について、作成者は一切の責任を負いかねます。</p>
+<p>ご利用は利用者ご自身の責任において行ってください。</p>
+<p>また、諸事情（システムの不具合や運営上の都合等）により、予告なく公開を停止・削除する場合があります。</p>
+<h2>2. 禁止事項</h2>
+<p>ユーザーは、本サイトの利用にあたり、以下に該当する行為を行ってはならないものとします。</p>
+<ul>
+<li>公序良俗に反する目的、またはその恐れのある行為での利用</li>
+<li>本サイトのサーバーやネットワークの機能を破壊したり、妨害したりする行為</li>
+<li>その他、作成者が不適切と判断する行為</li>
+</ul>
+<h2>3. プライバシーポリシー</h2>
+<p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を使用しています。このデータは匿名で収集されており、個人を特定するものではありません。お使いのブラウザの設定でCookieを無効にすることで収集を拒否することが可能です。</p>
+<h2>4. お問い合わせ</h2>
+<p>お問い合わせは関連リンクにあります「おおいた地域交通見える化ボード」のこのサイトについてにあります、お問い合わせフォームからお願いします。</p>
 
-  <h2>1. 免責事項</h2>
-  <p>本サイトの情報を利用したこと、あるいは利用できなかったことにより生じたいかなる損害（直接的・間接的を問わず）、トラブル、不利益等について、作成者は一切の責任を負いかねます。</p>
-  <p>ご利用は利用者ご自身の責任において行ってください。</p>
-  <p>また、諸事情（システムの不具合や運営上の都合等）により、予告なく公開を停止・削除する場合があります。</p>
+<section class="terms-section" id="open-source-licenses">
+<h2>5. 使用技術・ライセンス表示</h2>
+<p>本サイトでは、以下のオープンソースソフトウェアおよびWebフォントを使用しています。これらは無条件の「著作権フリー」ではなく、各ライセンスの条件に基づいて利用しています。著作権は各権利者に帰属します。</p>
+<h3>html2canvas 1.4.1</h3><p>時刻表のPNG画像出力に使用しています。MIT Licenseに基づき、利用・改変・再配布・商用利用が認められています。</p><p><strong>Copyright © 2012 Niklas von Hertzen</strong></p><p><a href="https://github.com/niklasvh/html2canvas" rel="noopener noreferrer" target="_blank">公式リポジトリ</a></p><details><summary>MIT License全文を表示</summary><pre>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-  <h2>2. 禁止事項</h2>
-  <p>ユーザーは、本サイトの利用にあたり、以下に該当する行為を行ってはならないものとします。</p>
-  <ul>
-    <li>公序良俗に反する目的、またはその恐れのある行為での利用</li>
-    <li>本サイトのサーバーやネットワークの機能を破壊したり、妨害したりする行為</li>
-    <li>その他、作成者が不適切と判断する行為</li>
-  </ul>
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-  <h2>3. プライバシーポリシー</h2>
-  <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を使用しています。このデータは匿名で収集されており、個人を特定するものではありません。お使いのブラウザの設定でCookieを無効にすることで収集を拒否することが可能です。</p>
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+<h3>Swiper 11</h3><p>ホーム画面のプロジェクトカルーセルに使用しています。MIT Licenseに基づき、利用・改変・再配布・商用利用が認められています。</p><p><strong>Copyright © 2019 Vladimir Kharlampidi</strong></p><p><a href="https://github.com/nolimits4web/swiper" rel="noopener noreferrer" target="_blank">公式リポジトリ</a></p><details><summary>MIT License全文を表示</summary><pre>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-  <h2>4. お問い合わせ</h2>
-  <p>お問い合わせは関連リンクにあります「おおいた地域交通見える化ボード」のこのサイトについてにあります、お問い合わせフォームからお願いします。</p>
-</main>
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+<h3>Noto Sans Japanese</h3><p>日本語表示用WebフォントとしてGoogle Fontsから読み込んでいます。SIL Open Font License 1.1に基づいて提供されています。フォントの利用・埋め込み・改変・再配布等は同ライセンスの条件に従います。</p><p><a href="https://fonts.google.com/noto/specimen/Noto+Sans+JP" rel="noopener noreferrer" target="_blank">Google Fonts</a> ／ <a href="https://openfontlicense.org/open-font-license-official-text/" rel="noopener noreferrer" target="_blank">SIL Open Font License 1.1</a></p>
+</section></main>
 <footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>メニュー</h4>
-        <ul>
-          <li><a href="index.html">ホーム</a></li>
-          <li><a href="diagram_fixed.html">ダイヤエディタ</a></li>
-          <li><a href="manual.html">マニュアル・Q&A</a></li>
-          <li><a href="terms.html" style="font-weight: 700; color: var(--accent);">利用規約・免責事項</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>関連リンク</h4>
-        <ul>
-          <li><a href="https://ktsudat.github.io/mierukaPJ/" target="_blank" rel="noopener noreferrer">おおいた地域交通見える化ボード</a></li>
-          <li><a href="https://oudiasecond.seesaa.net/" target="_blank" rel="noopener noreferrer">OuDiaSecond（by：diagram_mania）</a></li>
-          <li><a href="https://sites.google.com/view/oita-hover-log" target="_blank" rel="noopener noreferrer">ホーバー運行記録帳</a></li>
-          <li><a href="https://ktsudat.github.io/datasitateya-PJ/" target="_blank" rel="noopener noreferrer">アンケート数値化・分析支援ツール｜データ仕立て屋</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-                    <h4>ソーシャルメディア</h4>
-                    <ul>
-                        <li><a href="https://x.com/oita_mieruka" target="_blank">Twitter（X）</a></li>
-                        <li><a href="https://www.threads.com/@oita.mierujkapj" target="_blank">Threads</a></li>
-                        <li><a href="https://www.instagram.com/oita.mierujkapj/" target="_blank">Instagram</a></li>
-                        <li><a href="https://www.youtube.com/@Oita_mierukaPJ" target="_blank">YouTube</a></li>
-                    </ul>
-                </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 ダイヤグラム作成ツール｜スジ屋. All rights reserved.</p>
-    </div>
-  </div>
+<div class="footer-container">
+<div class="footer-grid">
+<div class="footer-col">
+<h4>メニュー</h4>
+<ul>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="diagram_fixed.html">ダイヤエディタ</a></li>
+<li><a href="manual.html">マニュアル・Q&amp;A</a></li>
+<li><a href="terms.html" style="font-weight: 700; color: var(--accent);">利用規約・免責事項</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>関連リンク</h4>
+<ul>
+<li><a href="https://ktsudat.github.io/mierukaPJ/" rel="noopener noreferrer" target="_blank">おおいた地域交通見える化ボード</a></li>
+<li><a href="https://oudiasecond.seesaa.net/" rel="noopener noreferrer" target="_blank">OuDiaSecond（by：diagram_mania）</a></li>
+<li><a href="https://sites.google.com/view/oita-hover-log" rel="noopener noreferrer" target="_blank">ホーバー運行記録帳</a></li>
+<li><a href="https://ktsudat.github.io/datasitateya-PJ/" rel="noopener noreferrer" target="_blank">アンケート数値化・分析支援ツール｜データ仕立て屋</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>ソーシャルメディア</h4>
+<ul>
+<li><a href="https://x.com/oita_mieruka" target="_blank">Twitter（X）</a></li>
+<li><a href="https://www.threads.com/@oita.mierujkapj" target="_blank">Threads</a></li>
+<li><a href="https://www.instagram.com/oita.mierujkapj/" target="_blank">Instagram</a></li>
+<li><a href="https://www.youtube.com/@Oita_mierukaPJ" target="_blank">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 ダイヤグラム作成ツール｜スジ屋. All rights reserved.</p>
+</div>
+</div>
 </footer>
-
-<script>
-const THEME_KEY = 'diastar_theme';
-function setTheme(t) {
-  document.body.setAttribute('data-theme', t);
-  localStorage.setItem(THEME_KEY, t);
-}
-(function(){ const saved = localStorage.getItem(THEME_KEY) || 'light'; setTheme(saved); })();
-
-const hamburgerBtn = document.getElementById('hamburgerBtn');
-const mobileNav    = document.getElementById('mobileNav');
-hamburgerBtn.addEventListener('click', () => {
-    const isOpen = hamburgerBtn.classList.toggle('open');
-    mobileNav.style.display = isOpen ? 'flex' : 'none';
-});
-</script>
-</body>
+<script defer="" src="js/terms.js"></script></body>
 </html>

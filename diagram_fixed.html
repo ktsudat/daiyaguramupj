@@ -1,23 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
-
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NXGM4GVZP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-7NXGM4GVZP');
-</script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7NXGM4GVZP"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>ダイヤ編集エディタ | AIダイヤグラム作成ツール｜スジ屋</title>
-<link rel="icon" href="image/001.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="image/001.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 /* ===== THEMES (index.htmlと統一) ===== */
@@ -313,205 +305,294 @@ td[rowspan="2"] .time-input { height: 100%; min-height: 40px; }
   .time-input::placeholder { color: transparent !important; }
   #diagramCanvas { max-width: 100%; }
 }
-</style>
-</head>
+
+/* 改修版: navigation, insertion controls, settings, responsive */
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;width:44px;height:44px;gap:6px;background:none;border:0;cursor:pointer}.hamburger span{width:26px;height:3px;background:var(--accent);transition:.2s}.hamburger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}.hamburger.open span:nth-child(2){opacity:0}.hamburger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.mobile-nav{display:none;position:fixed;top:60px;left:0;right:0;z-index:1500;background:var(--bg2);border-bottom:2px solid var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.2);padding:8px 0}.mobile-nav.open{display:flex;flex-direction:column}.mobile-nav a{padding:14px 6%;color:var(--text);font-weight:700;text-decoration:none;border-left:4px solid transparent}.mobile-nav a.active,.mobile-nav a:hover{color:var(--accent);background:var(--bg3);border-left-color:var(--accent)}.mobile-theme{display:flex;align-items:center;gap:10px;padding:14px 6%;border-top:1px solid var(--border2);font-weight:700}
+.station-insert-wrap{display:flex;align-items:center;gap:6px;min-height:28px;margin:2px 0}.station-insert-line{height:1px;background:var(--border2);flex:1}.station-insert-btn{min-width:44px;min-height:28px;border:1px dashed var(--accent);background:var(--bg2);color:var(--accent);font-weight:800;cursor:pointer;opacity:.35;transition:.15s;border-radius:14px!important}.station-insert-wrap:hover .station-insert-btn,.station-insert-btn:focus{opacity:1;background:var(--accent);color:#fff}
+.train-insert{width:34px;min-width:34px;position:relative;background:var(--bg2)}.train-insert-btn{width:30px;min-height:44px;border:1px dashed var(--accent);background:var(--bg);color:var(--accent);font-size:18px;font-weight:800;cursor:pointer;opacity:.45;border-radius:15px!important}.train-insert:hover .train-insert-btn,.train-insert-btn:focus{opacity:1;background:var(--accent);color:#fff}
+.train-actions{grid-template-columns:1fr!important;gap:4px;padding:6px}.act-btn{height:38px!important;min-width:68px!important;padding:5px 7px!important;font-size:12px!important;font-weight:700}.train-col{width:88px;min-width:88px;max-width:88px}
+.setting-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;background:var(--bg3);border:1px solid var(--border2);margin-bottom:18px}.setting-panel p{font-size:11px;color:var(--text2);margin-top:4px}.settings-subtitle{font-size:14px;margin:12px 0}.switch{position:relative;width:52px;height:30px;flex:0 0 auto}.switch input{opacity:0;width:1px;height:1px}.switch-slider{position:absolute;inset:0;background:var(--border2);border-radius:18px!important;cursor:pointer;transition:.2s}.switch-slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%!important;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}.switch input:checked + .switch-slider{background:var(--accent)}.switch input:checked + .switch-slider:before{transform:translateX(22px)}
+.diagram-legend{position:absolute;left:112px;top:8px;z-index:3;font-size:12px;color:var(--text2);background:var(--bg2);padding:4px 8px;border:1px solid var(--border2)}
+@media (hover:none){.station-insert-btn,.train-insert-btn{opacity:1}}
+@media (max-width:1100px){header{padding:0 14px}.header-links{display:none}.hamburger{display:flex}#toolbar{height:auto;min-height:54px;padding:8px 12px}.tb-title{max-width:150px}.ai-mode-toggle{display:none}#sidebar{width:280px;position:absolute;top:0;bottom:0;left:0;transform:translateX(-100%);transition:.2s;box-shadow:4px 0 16px rgba(0,0,0,.25)}#sidebar.open{transform:translateX(0)}.menu-toggle,.close-sidebar{display:block}.mobile-overlay-menu.show{display:block}}
+@media (max-width:768px){body{font-size:13px}header{height:56px}.mobile-nav{top:56px}#toolbar{gap:7px}.tb-btn{min-height:44px;padding:8px 12px}.tb-sep{display:none}.view-tabs{gap:0;padding:0;overflow-x:auto}.view-tab{min-width:120px;padding:13px 10px}.timetable-wrapper{padding:8px}.paper-table .st-col{width:98px;max-width:98px;left:0;padding:0 6px}.paper-table .st-type{left:98px;width:28px}.train-col{width:82px;min-width:82px;max-width:82px}.time-input{min-height:42px;font-size:14px}.modal-content{width:min(92vw,420px);max-height:86vh;overflow:auto}#statusbar{padding:7px 10px}.status-links{display:none}#collisionAlert{left:10px;right:10px;bottom:10px;min-width:0;max-height:42vh}}
+@media (max-width:480px){.logo span{display:none}.tb-title{max-width:110px}.tb-btn{font-size:12px}.train-actions{padding:4px}.act-btn{min-width:62px!important}.quick-btn{min-width:44px;min-height:44px}.station-item{min-height:48px}.station-input{font-size:16px}.add-input{font-size:16px;min-height:44px}.add-btn{min-width:58px}.diagram-toolbar{overflow-x:auto}.modal-actions .tb-btn{width:100%;justify-content:center}}
+
+/* 2026-12 responsive/export refinement */
+.station-insert-wrap{min-height:18px;margin:0;gap:4px}
+.station-insert-btn{min-width:24px;width:24px;min-height:18px;height:18px;padding:0;font-size:12px;line-height:16px;border-radius:9px!important;opacity:0;transform:scale(.88)}
+.station-insert-wrap:hover .station-insert-btn,.station-insert-btn:focus-visible{opacity:1;transform:scale(1)}
+.train-insert{width:24px;min-width:24px}
+.train-insert-btn{width:20px;min-width:20px;height:28px;min-height:28px;padding:0;font-size:13px;line-height:26px;border-radius:10px!important;opacity:0;transform:scale(.88)}
+.train-insert:hover .train-insert-btn,.train-insert-btn:focus-visible{opacity:1;transform:scale(1)}
+.settings-button{display:inline-flex!important;align-items:center;gap:6px;border-color:color-mix(in srgb,var(--accent) 45%,var(--border2))!important;background:color-mix(in srgb,var(--accent) 10%,var(--bg2))!important;color:var(--accent)!important;font-weight:800!important;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.settings-button:hover{background:var(--accent)!important;color:#fff!important;transform:translateY(-1px)}
+.settings-icon{font-size:15px;line-height:1}.mobile-more-button,.mobile-tool-menu{display:none}.desktop-secondary{display:flex;gap:6px}
+body.exporting .station-insert-wrap,body.exporting .train-insert,body.exporting .station-insert-btn,body.exporting .train-insert-btn{display:none!important}
+@media print{.station-insert-wrap,.train-insert,.station-insert-btn,.train-insert-btn,.mobile-tool-menu,.mobile-more-button{display:none!important}}
+@media (hover:none),(pointer:coarse){.station-insert-btn,.train-insert-btn{opacity:.78;transform:scale(1)}}
+@media (max-width:1100px){
+ #toolbar{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:7px;align-items:center;overflow:visible}
+ .menu-toggle{grid-column:1}.tb-title{display:block!important;grid-column:2;max-width:none!important;min-width:0;font-size:14px;padding:7px 8px;border:1px solid var(--border2);background:var(--bg2);border-radius:6px!important}
+ .settings-button{grid-column:3;min-width:44px;height:42px;padding:0 11px!important;justify-content:center}.settings-label{display:none}
+ .mobile-more-button{display:block;grid-column:4;height:42px;padding:0 11px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-weight:800;cursor:pointer;border-radius:6px!important}
+ #toolbar>.tb-sep,#toolbar>.desktop-secondary,#toolbar>.ai-mode-toggle,#toolbar>button.tb-btn:not(.settings-button),#toolbar>label.tb-btn,#toolbar>div[style*="flex:1"]{display:none!important}
+ .mobile-tool-menu{position:absolute;right:10px;top:118px;z-index:1450;width:min(280px,calc(100vw - 20px));padding:8px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 12px 30px rgba(0,0,0,.22);border-radius:9px!important;grid-template-columns:1fr 1fr;gap:7px}
+ .mobile-tool-menu.open{display:grid}.mobile-tool-menu button,.mobile-tool-menu label{min-height:44px;padding:8px 10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-weight:700;text-align:left;cursor:pointer;border-radius:6px!important}.mobile-tool-menu label{display:flex;align-items:center;gap:7px}
+}
+@media (max-width:480px){#toolbar{grid-template-columns:42px minmax(0,1fr) 42px 58px;padding:7px 8px}.tb-title{font-size:13px;padding:7px 6px}.settings-button{width:42px;padding:0!important}.mobile-more-button{padding:0 6px;font-size:12px}.mobile-tool-menu{top:111px}}
+
+/* ===== Current-code targeted UI refinements ===== */
+button,input,select,textarea{border-radius:3px!important}
+#toolbar{overflow:visible}
+.settings-button{border-radius:3px!important;box-shadow:none!important}.settings-button .settings-label{display:inline!important}
+.mobile-more-button{border-radius:3px!important;transition:background .16s,color .16s,border-color .16s}.mobile-more-button.open,.mobile-more-button[aria-pressed="true"]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.collision-switch,.mobile-collision-switch{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 10px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;border-radius:3px!important;white-space:nowrap;transition:.16s}.collision-switch:has(input:checked),.mobile-collision-switch:has(input:checked){border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}.collision-switch input,.mobile-collision-switch input{position:absolute;opacity:0;pointer-events:none}.toggle-track{position:relative;width:42px;height:24px;flex:none;background:var(--border2);border-radius:12px!important;transition:.18s}.toggle-knob{position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%!important;box-shadow:0 1px 5px rgba(0,0,0,.28);transition:.18s}.collision-switch input:checked+.toggle-track,.mobile-collision-switch input:checked+.toggle-track{background:var(--accent)}.collision-switch input:checked+.toggle-track .toggle-knob,.mobile-collision-switch input:checked+.toggle-track .toggle-knob{transform:translateX(18px)}
+/* Station insertion occupies only the natural gap. No permanent line on pointer devices. */
+.station-insert-wrap{height:12px;min-height:12px;margin:0;position:relative;display:flex;align-items:center;justify-content:center;gap:0}.station-insert-line{position:absolute;left:8px;right:8px;width:auto;height:0;background:none;border-top:1px solid transparent}.station-insert-btn{position:relative;z-index:2;width:20px!important;min-width:20px!important;height:20px!important;min-height:20px!important;padding:0!important;border:1px solid var(--accent)!important;background:var(--bg2)!important;color:var(--accent)!important;font-size:12px!important;line-height:16px!important;border-radius:2px!important;opacity:0!important;transform:scale(.72);transition:.14s}.station-insert-wrap:hover .station-insert-line{border-color:var(--accent)}.station-insert-wrap:hover .station-insert-btn,.station-insert-btn:focus-visible{opacity:1!important;transform:scale(1)}
+/* Train insert is an overlay on an existing train boundary, never a table column. */
+.train-col{position:relative;overflow:visible}.train-edge-insert{position:absolute;right:-11px;top:50%;z-index:30;width:21px;height:25px;padding:0;border:1px solid var(--accent);background:var(--bg2);color:var(--accent);font-size:12px;font-weight:800;line-height:21px;cursor:pointer;border-radius:2px!important;opacity:0;transform:translateY(-50%) scale(.72);transition:.14s}.train-col:hover>.train-edge-insert,.train-edge-insert:focus-visible{opacity:1;transform:translateY(-50%) scale(1)}.train-start-insert{left:-11px;right:auto}
+body.exporting .station-insert-wrap,body.exporting .train-edge-insert{display:none!important}
+.action-dialog[hidden]{display:none}.action-dialog{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:20px;background:rgba(7,11,18,.58);backdrop-filter:blur(4px)}.action-dialog-card{width:min(390px,100%);padding:25px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 25px 70px rgba(0,0,0,.36);border-radius:4px!important}.action-dialog-symbol{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border:1px solid rgba(204,0,0,.35);background:rgba(204,0,0,.08);color:var(--red);font-weight:900;border-radius:2px!important}.action-dialog-symbol.paste{border-color:rgba(0,86,179,.35);background:var(--accent-dim);color:var(--accent)}.action-dialog-card h2{margin:0 0 8px;font-size:19px}.action-dialog-card p{margin:0 0 22px;color:var(--text2);line-height:1.75}.action-dialog-actions{display:flex;justify-content:flex-end;gap:8px}.action-dialog-actions button{min-width:100px;height:40px;font-weight:700;cursor:pointer;border-radius:3px!important}.dialog-cancel{border:1px solid var(--border2);background:transparent;color:var(--text)}.dialog-confirm{border:1px solid var(--red);background:var(--red);color:#fff}.dialog-confirm.paste{border-color:var(--accent);background:var(--accent)}
+/* Sidebar must be above diagram controls. */
+#sidebar{z-index:3100}.mobile-overlay-menu{z-index:3000}.diagram-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;position:relative;z-index:40}
+@media (hover:none),(pointer:coarse){.station-insert-wrap{height:22px;min-height:22px}.station-insert-line{border-color:var(--border2)}.station-insert-btn{opacity:.82!important;transform:scale(1)}.train-edge-insert{opacity:.86;transform:translateY(-50%) scale(1)}}
+@media(max-width:1100px){#toolbar{display:grid!important;grid-template-columns:42px minmax(0,1fr) 62px 68px!important;align-items:center;gap:6px;padding:7px 9px}.menu-toggle{display:block!important;grid-column:1}.tb-title{display:block!important;grid-column:2;max-width:none!important;min-width:0;width:100%;height:40px;padding:9px 10px;border:1px solid var(--border2);background:var(--bg2);border-radius:3px!important}.settings-button{grid-column:3!important;display:flex!important;width:auto!important;min-width:0!important;height:40px!important;padding:0 10px!important;justify-content:center}.settings-button .settings-label{display:inline!important}.mobile-more-button{grid-column:4!important;display:block!important;width:auto;height:40px;padding:0 9px}.mobile-tool-menu{z-index:2500!important;border-radius:4px!important}.mobile-tool-menu.open{display:grid}.mobile-tool-menu button,.mobile-tool-menu label{border-radius:3px!important}.mobile-collision-switch{justify-content:space-between}.diagram-toolbar{padding:7px 8px 7px 54px!important;overflow:visible!important}.diagram-toolbar .tb-btn{min-height:36px;padding:6px 9px;font-size:12px}.diagram-toolbar select{max-width:145px}}
+@media(max-width:560px){#toolbar{grid-template-columns:40px minmax(0,1fr) 56px 62px!important}.tb-title{font-size:12px;padding:9px 7px}.settings-button,.mobile-more-button{font-size:12px!important;padding:0 6px!important}.diagram-toolbar{padding-left:50px!important;gap:4px}.diagram-toolbar .tb-sep{display:none}.diagram-toolbar span{margin-left:0!important}.diagram-toolbar select{max-width:120px}}
+@media print{.station-insert-wrap,.train-edge-insert,.action-dialog,.mobile-tool-menu{display:none!important}}
+
+
+/* ===== 2026-12 latest editor interaction refinements ===== */
+#toolbar{height:50px;min-height:50px;display:grid!important;grid-template-columns:40px minmax(110px,210px) 60px 66px!important;align-items:center;justify-content:start;gap:6px;padding:5px 10px;overflow:visible!important;background:var(--bg);border-bottom:1px solid var(--border2)}
+.editor-menu-toggle,.route-title-button,.toolbar-text-button{height:38px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-weight:700;cursor:pointer;border-radius:3px!important;transition:background .16s,color .16s,border-color .16s,transform .12s}.editor-menu-toggle:hover,.route-title-button:hover,.toolbar-text-button:hover{border-color:var(--accent);color:var(--accent)}
+.editor-menu-toggle{position:relative;width:40px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}.editor-menu-toggle span{display:block;width:19px;height:2px;background:var(--accent);transition:transform .2s,opacity .16s,width .2s}.editor-menu-toggle.open{background:var(--accent);border-color:var(--accent)}.editor-menu-toggle.open span{background:#fff}.editor-menu-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}.editor-menu-toggle.open span:nth-child(2){opacity:0;width:0}.editor-menu-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.route-title-button{min-width:0;width:100%;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.toolbar-text-button{padding:0 10px}.more-button.open,.more-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.mobile-tool-menu{display:none;position:absolute;top:111px;left:10px;z-index:4000;width:min(420px,calc(100vw - 20px));padding:9px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 18px 45px rgba(0,0,0,.28);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border-radius:4px!important}.mobile-tool-menu.open{display:grid}.mobile-tool-menu button,.mobile-tool-menu label{min-height:42px;padding:8px 10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-weight:700;text-align:left;cursor:pointer;border-radius:3px!important;transition:background .15s,color .15s,border-color .15s,transform .1s}.mobile-tool-menu button:hover,.mobile-tool-menu label:hover{border-color:var(--accent)}.mobile-tool-menu button:active,.mobile-tool-menu label:active{transform:scale(.98)}.mobile-tool-menu button.is-running,.mobile-tool-menu label.is-running{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.mobile-tool-menu button.is-done,.mobile-tool-menu label.is-done{background:var(--accent);border-color:var(--accent);color:#fff}.tool-action-status{grid-column:1/-1;min-height:19px;padding:2px 4px;color:var(--accent);font-size:12px;font-weight:700}
+.mobile-collision-switch{display:flex!important;align-items:center;justify-content:space-between;gap:8px}.mobile-collision-switch input{position:absolute;opacity:0}.mobile-collision-switch:has(input:checked){background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+/* Sidebar toggle works on desktop and mobile. */
+#sidebar{z-index:3600;transition:width .2s ease,transform .2s ease,border-color .2s ease}#sidebar.collapsed{width:0;border-right-color:transparent}.mobile-overlay-menu{z-index:3500}
+/* Entire train-cell right edge is the insertion hit zone. */
+.train-col,.paper-table td.train-data-cell{position:relative;overflow:visible}.train-edge-zone{position:absolute;top:0;right:-10px;width:20px;height:100%;z-index:45;display:flex;align-items:center;justify-content:center;pointer-events:auto}.train-edge-zone.start{left:-10px;right:auto}.train-edge-zone button{width:20px;height:22px;padding:0;border:1px solid var(--accent);background:var(--bg2);color:var(--accent);font-size:12px;font-weight:800;line-height:18px;cursor:pointer;border-radius:2px!important;opacity:0;transform:scale(.72);transition:opacity .13s,transform .13s,background .13s,color .13s}.train-edge-zone:hover button,.train-edge-zone button:focus-visible{opacity:1;transform:scale(1)}.train-edge-zone:hover button{background:var(--accent);color:#fff}
+/* Permanent final train column. */
+.final-add-col{width:90px;min-width:90px;background:var(--tt-header)!important}.final-add-train{width:100%;min-height:38px;padding:6px;border:1px solid var(--accent);background:var(--accent-dim);color:var(--accent);font-weight:800;cursor:pointer;border-radius:3px!important}.final-add-cell{background:var(--bg3);color:var(--text3);font-size:11px}.final-add-cell span{writing-mode:vertical-rl;letter-spacing:2px}.permanent-add{white-space:nowrap;min-width:100px}
+/* Stations: hover insertion between rows; final station control remains visible. */
+.station-insert-wrap:not(:last-child){height:12px;min-height:12px}.station-insert-wrap:last-child{height:30px;min-height:30px}.station-insert-wrap:last-child .station-insert-line{border-color:var(--border2)}.station-insert-wrap:last-child .station-insert-btn{width:auto!important;min-width:96px!important;height:26px!important;opacity:1!important;transform:none!important;padding:0 8px!important}.station-insert-wrap:last-child .station-insert-btn::after{content:" 新しい駅"}
+body.exporting .train-edge-zone,body.exporting .final-add-col,body.exporting .station-insert-wrap{display:none!important}
+@media (hover:none),(pointer:coarse){.train-edge-zone button{opacity:.82;transform:scale(1)}.station-insert-wrap:not(:last-child) .station-insert-btn{opacity:.82!important;transform:scale(1)!important}}
+@media(max-width:950px){#toolbar{grid-template-columns:40px minmax(90px,180px) 56px 62px!important}.mobile-tool-menu{top:105px}#sidebar{position:absolute;top:0;bottom:0;left:0;width:280px}.editor-menu-toggle{display:flex!important}}
+@media(min-width:951px){.editor-menu-toggle{display:flex!important}#sidebar:not(.collapsed){width:260px}#sidebar.collapsed{width:0}.mobile-overlay-menu{display:none!important}}
+@media(max-width:520px){header{height:54px}#toolbar{height:48px;min-height:48px;grid-template-columns:38px minmax(80px,1fr) 54px 60px!important;padding:5px 7px;gap:5px}.editor-menu-toggle{width:38px;height:36px}.route-title-button,.toolbar-text-button{height:36px;font-size:12px;padding:0 6px}.mobile-tool-menu{top:102px;grid-template-columns:1fr 1fr}.view-tabs{padding-top:8px}.timetable-wrapper{padding:6px}}
+@media print{.train-edge-zone,.final-add-col,.mobile-tool-menu{display:none!important}}
+
+
+/* ===== insertion position and resizable panes correction ===== */
+.final-add-col{display:none!important}
+.sidebar-resizer{width:7px;flex:0 0 7px;position:relative;z-index:3650;cursor:col-resize;background:transparent;touch-action:none}.sidebar-resizer:before{content:"";position:absolute;top:0;bottom:0;left:3px;width:1px;background:var(--border2);transition:background .15s,width .15s,left .15s}.sidebar-resizer:hover:before,.sidebar-resizer.dragging:before{left:2px;width:3px;background:var(--accent)}
+#sidebar{width:var(--sidebar-width,260px);min-width:190px;max-width:48vw}.train-actions{grid-template-columns:1fr!important}.train-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:4px}.train-actions-row.secondary{grid-template-columns:1fr 1fr;margin-top:4px}.new-train-action{border-color:var(--accent)!important;color:var(--accent)!important;background:var(--accent-dim)!important}.new-train-action:hover{background:var(--accent)!important;color:#fff!important}
+.train-edge-zone{top:0!important;height:100%!important}.train-edge-zone button{position:sticky;top:50%;margin-top:-11px}
+@media(max-width:950px){.sidebar-resizer{display:none}#sidebar{width:280px!important;min-width:0;max-width:none}}
+@media print{.sidebar-resizer{display:none!important}}
+
+
+/* ===== final requested corrections ===== */
+#workspace>#sidebar:not(.collapsed){width:var(--sidebar-width,260px)!important;flex:0 0 var(--sidebar-width,260px)!important;min-width:190px!important;max-width:620px!important}#main-content{min-width:0!important;flex:1 1 auto!important}.sidebar-resizer{display:block!important;align-self:stretch}.resizing-panes,.resizing-panes *{cursor:col-resize!important;user-select:none!important}
+.train-actions{display:grid!important;grid-template-columns:1fr!important;gap:4px!important;padding:5px!important}.train-actions .act-btn{display:block!important;width:100%!important;min-width:0!important}.terminal-action-col{width:88px;min-width:88px;max-width:88px;border:1px solid var(--tt-border)!important;background:var(--tt-bg)!important}.terminal-actions{padding:5px!important}.terminal-empty{height:var(--cell-h);background:var(--tt-bg)!important}.terminal-label{color:var(--accent);font-size:11px}.paste-terminal{border-color:var(--accent)!important}.copied-train-cell{position:relative!important;outline:2px dashed var(--accent)!important;outline-offset:-3px!important;z-index:18!important}.copied-train-cell:first-child{outline-offset:-2px!important}
+.segmented-control{display:flex;border:1px solid var(--border2);padding:2px;border-radius:3px!important}.segmented-control input{position:absolute;opacity:0}.segmented-control span{display:block;min-width:54px;padding:7px 10px;text-align:center;cursor:pointer;border-radius:2px!important;color:var(--text2);font-weight:700}.segmented-control input:checked+span{background:var(--accent);color:#fff}.default-track-setting{margin-top:-8px}
+@media(max-width:950px){.sidebar-resizer{display:none!important}#workspace>#sidebar:not(.collapsed){width:280px!important;flex-basis:280px!important;min-width:0!important}.terminal-action-col{width:82px;min-width:82px;max-width:82px}}
+@media print{.terminal-action-col{display:none!important}.copied-train-cell{outline:none!important}}
+
+
+/* ===== Screenshot-based copy, terminal grid, and station controls fixes ===== */
+.terminal-action-col{box-sizing:border-box!important;width:88px!important;min-width:88px!important;max-width:88px!important;border:1px solid var(--border)!important;background:var(--bg2)!important;padding:0!important;vertical-align:middle!important}.paper-table thead .terminal-action-col{background:var(--tt-header)!important}.terminal-empty{height:auto!important;min-height:32px!important;background:var(--bg2)!important}.terminal-label{height:27px!important;min-height:27px!important;color:transparent!important;user-select:none}.terminal-actions{border-bottom:1px solid var(--border)!important}.terminal-actions .act-btn{margin:0!important}
+.side-body{padding-bottom:32px!important}.add-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;align-items:stretch!important;width:100%!important}.add-row .add-input{min-width:0!important;width:100%!important}.add-row .permanent-add{min-width:96px!important;max-width:112px!important;padding:6px 8px!important;white-space:normal!important;line-height:1.35!important}.station-item{width:100%!important}.station-input{min-width:0!important}.station-insert-wrap:last-child .station-insert-btn{max-width:calc(100% - 24px)!important;white-space:nowrap!important}
+.copied-train-cell{outline:2px dashed var(--accent)!important;outline-offset:-3px!important}.copy-cancel-hint{display:none}
+@media(max-width:950px){.terminal-action-col{width:82px!important;min-width:82px!important;max-width:82px!important}.side-body{padding-bottom:74px!important}.add-row{grid-template-columns:1fr!important}.add-row .permanent-add{width:100%!important;max-width:none!important}.station-insert-wrap:last-child .station-insert-btn{max-width:100%!important}}
+
+</style></head>
 <body data-theme="light">
-
 <header>
-  <a href="index.html" class="logo">
-    <div class="logo-mark"><svg viewBox="0 0 16 16"><polyline points="2,12 5,8 8,10 11,5 14,7"/><line x1="2" y1="14" x2="14" y2="14"/></svg></div>
-    <div>スジ屋<span>エディタ</span></div>
-  </a>
-  <div class="header-links">
-    <a href="index.html">ホーム</a>
-    <a href="diagram_fixed.html" class="active">ダイヤエディタ</a>
-    <a href="manual.html">マニュアル・Q&A</a>
-    <a href="terms.html">利用規約・免責事項</a>
-    <div class="theme-group">
-      <div class="theme-dot" data-t="dark" title="ダークモード" onclick="setTheme('dark')"></div>
-      <div class="theme-dot" data-t="light" title="ライトモード" onclick="setTheme('light')"></div>
-    </div>
-  </div>
+<a class="logo" href="index.html">
+<div class="logo-mark"><svg viewbox="0 0 16 16"><polyline points="2,12 5,8 8,10 11,5 14,7"></polyline><line x1="2" x2="14" y1="14" y2="14"></line></svg></div>
+<div>スジ屋<span>エディタ</span></div>
+</a>
+<div class="header-links">
+<a href="index.html">ホーム</a>
+<a class="active" href="diagram_fixed.html">ダイヤエディタ</a>
+<a href="manual.html">マニュアル・Q&amp;A</a>
+<a href="terms.html">利用規約・免責事項</a>
+<div class="theme-group">
+<div class="theme-dot" data-t="dark" onclick="setTheme('dark')" title="ダークモード"></div>
+<div class="theme-dot" data-t="light" onclick="setTheme('light')" title="ライトモード"></div>
+</div>
+</div>
+<button aria-expanded="false" aria-label="メニューを開く" class="hamburger" id="editorHamburger" type="button"><span></span><span></span><span></span></button>
 </header>
-
+<nav aria-label="モバイルナビゲーション" class="mobile-nav" id="editorMobileNav">
+<a href="index.html">ホーム</a><a class="active" href="diagram_fixed.html">ダイヤエディタ</a><a href="manual.html">マニュアル・Q&amp;A</a><a href="terms.html">利用規約・免責事項</a>
+<div class="mobile-theme"><span>テーマ切替:</span><button aria-label="ダークモード" class="theme-dot" data-t="dark" onclick="setTheme('dark')"></button><button aria-label="ライトモード" class="theme-dot" data-t="light" onclick="setTheme('light')"></button></div>
+</nav>
 <div id="toolbar">
-  <button class="menu-toggle" onclick="toggleSidebar()">≡</button>
-  <span class="tb-title" id="tbTitle" onclick="renameProject()" title="クリックで路線名を変更">読み込み中...</span>
-  <div class="tb-sep"></div>
-  
-  <button class="tb-btn" onclick="undo()">元に戻す</button>
-  <button class="tb-btn" onclick="renderAll()">画面更新</button>
-
-  <div style="flex:1;"></div>
-  
-  <button class="tb-btn" onclick="openSettingsModal()"> 設定</button>
-  <div class="tb-sep"></div>
-
-  <!-- AIモード切り替えトグル -->
-  <div class="ai-mode-toggle" id="aiModeToggle" title="AIモード（準備中）">
-    <button class="ai-mode-toggle-btn active-manual" id="btnModeManual" onclick="setEditorMode('manual')">
-      ✎ 手動編集
-    </button>
-    <div class="ai-divider"></div>
-    <button class="ai-mode-toggle-btn" id="btnModeAI" onclick="setEditorMode('ai')">
-      ✦ AIモード
-    </button>
-  </div>
-  <div class="tb-sep"></div>
-  <button class="tb-btn" onclick="document.getElementById('importFile').click()">開く</button>
-  <input type="file" id="importFile" accept=".json" style="display:none" onchange="loadFile(event)">
-  <button class="tb-btn success" onclick="exportDataJSON()">保存(DL)</button>
-  
-  <div class="tb-sep"></div>
-  
-  <label class="tb-btn" style="border-color:var(--red); color:var(--red); background:rgba(229,115,115,0.1); cursor:pointer;">
-    <input type="checkbox" id="collisionToggle" onchange="drawDiagram()" style="margin-right:4px;"> △ 衝突チェック
-  </label>
-
-  <div class="tb-sep"></div>
-  
-  <button class="tb-btn primary" onclick="exportPNG()">画像保存(PNG)</button>
-  <button class="tb-btn primary" onclick="exportPDF()">印刷 / PDF</button>
-  <button class="tb-btn primary" onclick="exportCSV()">CSV出力</button>
+  <button class="editor-menu-toggle" id="editorMenuToggle" type="button" onclick="toggleSidebar()" aria-label="駅設定を開く" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="route-title-button" id="tbTitle" type="button" onclick="renameProject()" title="路線名を変更">読み込み中...</button>
+  <button class="toolbar-text-button" type="button" onclick="openSettingsModal()">設定</button>
+  <button class="toolbar-text-button more-button" id="mobileMoreButton" type="button" onclick="toggleMobileTools()" aria-controls="mobileToolMenu" aria-expanded="false" aria-pressed="false">その他</button>
+  <input accept=".json" id="importFile" onchange="loadFile(event)" style="display:none" type="file"/>
 </div>
-
+<div aria-label="エディタ操作メニュー" class="mobile-tool-menu" id="mobileToolMenu">
+  <button type="button" onclick="runToolAction(this,()=>undo())">元に戻す</button>
+  <button type="button" onclick="runToolAction(this,()=>renderAll())">画面更新</button>
+  <button type="button" onclick="runToolAction(this,()=>document.getElementById('importFile').click(),false)">開く</button>
+  <button type="button" onclick="runToolAction(this,()=>exportDataJSON())">保存（DL）</button>
+  <button type="button" onclick="runToolAction(this,()=>setEditorMode('manual'))">手動編集</button>
+  <button type="button" onclick="runToolAction(this,()=>setEditorMode('ai'),false)">AIモード</button>
+  <label class="mobile-collision-switch"><span>衝突チェック</span><input id="collisionToggle" type="checkbox" onchange="syncCollisionControls(this.checked);drawDiagram();flashToolControl(this.closest('label'))"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span></label>
+  <button type="button" onclick="runToolAction(this,()=>exportPNG())">画像保存（PNG）</button>
+  <button type="button" onclick="runToolAction(this,()=>exportPDF())">印刷 / PDF</button>
+  <button type="button" onclick="runToolAction(this,()=>exportCSV())">CSV出力</button>
+  <div class="tool-action-status" id="toolActionStatus" aria-live="polite"></div>
+</div>
 <div id="workspace">
-  <div class="mobile-overlay-menu" id="mobileOverlay" onclick="toggleSidebar()"></div>
-
-  <div id="sidebar">
-    <div class="side-header">
-      メニュー
+<div class="mobile-overlay-menu" id="mobileOverlay" onclick="toggleSidebar()"></div>
+<div id="sidebar">
+<div class="side-header">
+      駅設定
       <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
-    </div>
-    <div class="side-body">
-      <div class="side-sec">駅リスト（≡をドラッグで移動）</div>
-      <div id="stationList"></div>
-      
-      <div class="add-row" style="margin-top:12px;">
-        <input class="add-input" id="newStationInput" placeholder="新しい駅名" onkeydown="if(event.key==='Enter')addStation()">
-        <button class="add-btn" onclick="addStation()">追加</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="main-content">
-    <div class="view-tabs">
-      <button class="view-tab active" id="tab-down" onclick="switchMainView('down')">時刻表 (下り)</button>
-      <button class="view-tab" id="tab-up" onclick="switchMainView('up')">時刻表 (上り)</button>
-      <button class="view-tab" id="tab-diagram" onclick="switchMainView('diagram')">ダイヤ表示</button>
-    </div>
-    
-    <div id="view-container">
-      <div id="view-down" class="timetable-wrapper active">
-        <div class="tt-options no-print">
-          <label><input type="checkbox" id="shiftDownCheck" checked> 時刻変更時、後続もずらす</label>
-        </div>
-        <table class="paper-table" id="tt-down"></table>
-      </div>
-      
-      <div id="view-up" class="timetable-wrapper">
-        <div class="tt-options no-print">
-          <label><input type="checkbox" id="shiftUpCheck" checked> 時刻変更時、後続もずらす</label>
-        </div>
-        <table class="paper-table" id="tt-up"></table>
-      </div>
-      
-      <div id="view-diagram" class="timetable-wrapper">
-        <div style="padding:8px 16px; background:var(--bg2); border-bottom:1px solid var(--border2); display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:100;" class="no-print">
-          <button class="tb-btn" onclick="zoomOut()">縮小 (-)</button>
-          <button class="tb-btn" onclick="resetZoom()">100%</button>
-          <button class="tb-btn" onclick="zoomIn()">拡大 (+)</button>
-          <div class="tb-sep"></div>
-          <span style="font-size:13px; font-weight:600; margin-left:10px;">表示:</span>
-          <select id="diagramLabelMode" class="tb-btn" style="background:var(--bg3);" onchange="drawDiagram()">
-            <option value="none">線のみ</option>
-            <option value="name">列車名のみ</option>
-            <option value="full" selected>種別＋列車名</option>
-          </select>
-        </div>
-        <canvas id="diagramCanvas"></canvas>
-      </div>
-    </div>
-  </div>
 </div>
-
+<div class="side-body">
+<div class="side-sec">駅リスト（≡をドラッグで移動）</div>
+<div id="stationList"></div>
+<div class="add-row" style="margin-top:12px;">
+<input class="add-input" id="newStationInput" onkeydown="if(event.key==='Enter')addStation()" placeholder="新しい駅名（末尾に追加）">
+<button class="add-btn permanent-add" onclick="addStation()">＋ 新しい駅</button>
+</input></div>
+</div>
+</div>
+<div id="sidebarResizer" class="sidebar-resizer" role="separator" aria-label="駅設定と時刻表の幅を変更" aria-orientation="vertical" tabindex="0"></div>
+<div id="main-content">
+<div class="view-tabs">
+<button class="view-tab active" id="tab-down" onclick="switchMainView('down')">時刻表 (下り)</button>
+<button class="view-tab" id="tab-up" onclick="switchMainView('up')">時刻表 (上り)</button>
+<button class="view-tab" id="tab-diagram" onclick="switchMainView('diagram')">ダイヤ表示</button>
+</div>
+<div id="view-container">
+<div class="timetable-wrapper active" id="view-down">
+<table class="paper-table" id="tt-down"></table>
+</div>
+<div class="timetable-wrapper" id="view-up">
+<table class="paper-table" id="tt-up"></table>
+</div>
+<div class="timetable-wrapper" id="view-diagram">
+<div class="no-print diagram-toolbar" style="padding:8px 16px; background:var(--bg2); border-bottom:1px solid var(--border2); position:sticky; top:0;">
+<button class="tb-btn" onclick="zoomOut()">縮小 (-)</button>
+<button class="tb-btn" onclick="resetZoom()">100%</button>
+<button class="tb-btn" onclick="zoomIn()">拡大 (+)</button>
+<div class="tb-sep"></div>
+<span style="font-size:13px; font-weight:600; margin-left:10px;">表示:</span>
+<select class="tb-btn" id="diagramLabelMode" onchange="drawDiagram()" style="background:var(--bg3);">
+<option value="none">線のみ</option>
+<option value="name">列車名のみ</option>
+<option selected="" value="full">種別＋列車名</option>
+</select>
+</div>
+<canvas id="diagramCanvas"></canvas>
+</div>
+</div>
+</div>
+</div>
 <div id="statusbar">
-  <div>
-    <span id="sb-stations">駅: 0</span> | 
+<div>
+<span id="sb-stations">駅: 0</span> | 
     <span id="sb-trains">列車: 0</span>
-  </div>
-  <div class="status-links">
-    <a href="index.html">ホーム</a>
-    <a href="diagram_fixed.html">ダイヤエディタ</a>
-    <a href="manual.html">マニュアル・Q&A</a>
-    <a href="terms.html" class="active">利用規約・免責事項</a>
-  </div>
 </div>
-
+<div class="status-links">
+<a href="index.html">ホーム</a>
+<a href="diagram_fixed.html">ダイヤエディタ</a>
+<a href="manual.html">マニュアル・Q&amp;A</a>
+<a class="active" href="terms.html">利用規約・免責事項</a>
+</div>
+</div>
 <div id="quick-input-menu">
-  <button class="quick-btn" onmousedown="insertQuickSymbol(event, 'レ')">レ</button>
-  <button class="quick-btn" onmousedown="insertQuickSymbol(event, '||')">||</button>
-  <button class="quick-btn" onmousedown="insertQuickSymbol(event, '＝')">＝</button>
-  <button class="quick-btn" onmousedown="insertQuickSymbol(event, '')" style="color:var(--text3);">クリア</button>
+<button class="quick-btn" onmousedown="insertQuickSymbol(event, 'レ')">レ</button>
+<button class="quick-btn" onmousedown="insertQuickSymbol(event, '||')">||</button>
+<button class="quick-btn" onmousedown="insertQuickSymbol(event, '＝')">＝</button>
+<button class="quick-btn" onmousedown="insertQuickSymbol(event, '')" style="color:var(--text3);">クリア</button>
+</div>
+<div id="colorPicker"></div>
+<div class="modal-overlay" id="settingsModal">
+<div class="modal-content">
+<div class="modal-title">エディタ設定</div><div class="setting-panel"><div><strong>後続時刻を連動</strong><p>時刻を変更した分だけ、同じ列車の後続時刻も自動調整します。</p></div><label class="switch"><input checked="" id="shiftFollowingToggle" onchange="saveEditorSettings()" type="checkbox"/><span class="switch-slider"></span></label></div><div class="setting-panel default-track-setting"><div><strong>新しい駅の区間設定</strong><p>駅を追加したとき、その駅から次の駅までの区間に適用します。</p></div><div class="segmented-control" role="radiogroup" aria-label="新しい駅の区間設定"><label><input type="radio" name="defaultTrackType" value="single" onchange="saveEditorSettings()"><span>単線</span></label><label><input type="radio" name="defaultTrackType" value="double" onchange="saveEditorSettings()"><span>複線</span></label></div></div><h3 class="settings-subtitle">ショートカットキー</h3>
+<p style="font-size:12px; color:var(--text3); margin-bottom:12px;">ボタンをクリックして、割り当てたいキーを押してください。</p>
+<div class="setting-row">
+<span>レ (通過):</span>
+<button class="key-btn" id="btn-sc-pass" onkeydown="captureKey(event, 'pass')"></button>
+</div>
+<div class="setting-row">
+<span>|| (他線経由):</span>
+<button class="key-btn" id="btn-sc-other" onkeydown="captureKey(event, 'other')"></button>
+</div>
+<div class="setting-row">
+<span>＝ (経由しない):</span>
+<button class="key-btn" id="btn-sc-stop" onkeydown="captureKey(event, 'stop')"></button>
+</div>
+<div class="setting-row">
+<span>空欄に戻す:</span>
+<button class="key-btn" id="btn-sc-clear" onkeydown="captureKey(event, 'clear')"></button>
+</div>
+<div class="modal-actions">
+<button class="tb-btn primary" onclick="closeSettingsModal()">完了</button>
+</div>
+</div>
 </div>
 
-<div id="colorPicker"></div>
-
-<div id="settingsModal" class="modal-overlay">
-  <div class="modal-content">
-    <div class="modal-title">ショートカットキー設定</div>
-    <p style="font-size:12px; color:var(--text3); margin-bottom:12px;">ボタンをクリックして、割り当てたいキーを押してください。</p>
-    
-    <div class="setting-row">
-      <span>レ (通過):</span>
-      <button class="key-btn" id="btn-sc-pass" onkeydown="captureKey(event, 'pass')"></button>
-    </div>
-    <div class="setting-row">
-      <span>|| (他線経由):</span>
-      <button class="key-btn" id="btn-sc-other" onkeydown="captureKey(event, 'other')"></button>
-    </div>
-    <div class="setting-row">
-      <span>＝ (途中止まり):</span>
-      <button class="key-btn" id="btn-sc-stop" onkeydown="captureKey(event, 'stop')"></button>
-    </div>
-    <div class="setting-row">
-      <span>空欄に戻す:</span>
-      <button class="key-btn" id="btn-sc-clear" onkeydown="captureKey(event, 'clear')"></button>
-    </div>
-
-    <div class="modal-actions">
-      <button class="tb-btn primary" onclick="closeSettingsModal()">完了</button>
+<div class="action-dialog" id="actionDialog" hidden role="dialog" aria-modal="true" aria-labelledby="actionDialogTitle">
+  <div class="action-dialog-card">
+    <div class="action-dialog-symbol" id="actionDialogSymbol">!</div>
+    <h2 id="actionDialogTitle">確認</h2>
+    <p id="actionDialogMessage"></p>
+    <div class="action-dialog-actions">
+      <button type="button" class="dialog-cancel" id="actionDialogCancel">キャンセル</button>
+      <button type="button" class="dialog-confirm" id="actionDialogConfirm">実行</button>
     </div>
   </div>
 </div>
-
 <div id="collisionAlert"></div>
-
 <!-- AIモード準備中モーダル -->
-<div id="aiModeModal" class="modal-overlay">
-  <div class="modal-content">
-    <div class="ai-badge">✦ AI MODE</div>
-    <div class="modal-title" style="color: #8b5cf6;">AIダイヤ作成モード</div>
-    <div class="ai-coming-soon">
-      <strong>△ このモードは現在準備中です</strong>
+<div class="modal-overlay" id="aiModeModal">
+<div class="modal-content">
+<div class="ai-badge">✦ AI MODE</div>
+<div class="modal-title" style="color: #8b5cf6;">AIダイヤ作成モード</div>
+<div class="ai-coming-soon">
+<strong>△ このモードは現在準備中です</strong>
       沿線人口・旅客流動データや運行条件を入力するだけで、AIが最適なダイヤ案を自動生成する機能を開発中です。
     </div>
-    <ul class="ai-feature-list">
-      <li>沿線人口・OD流動データの読み込み</li>
-      <li>時間帯別需要に基づく本数・間隔の最適化</li>
-      <li>接続・折り返しなどの制約条件を指定</li>
-      <li>ユーザー要望を自然言語で追加入力</li>
-    </ul>
-    <div class="modal-actions" style="display:flex; gap:8px; justify-content:flex-end; margin-top:20px;">
-      <button class="tb-btn" onclick="closeAiModeModal()">閉じる</button>
-    </div>
-  </div>
+<ul class="ai-feature-list">
+<li>沿線人口・OD流動データの読み込み</li>
+<li>時間帯別需要に基づく本数・間隔の最適化</li>
+<li>接続・折り返しなどの制約条件を指定</li>
+<li>ユーザー要望を自然言語で追加入力</li>
+</ul>
+<div class="modal-actions" style="display:flex; gap:8px; justify-content:flex-end; margin-top:20px;">
+<button class="tb-btn" onclick="closeAiModeModal()">閉じる</button>
 </div>
-
+</div>
+</div>
 <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7NXGM4GVZP');
+
+
+
 const STORAGE_KEY = 'diastar_projects';
 const SHORTCUT_KEY = 'diastar_shortcuts';
 const THEME_KEY = 'diastar_theme';
+  const EDITOR_SETTINGS_KEY = 'diastar_editor_settings';
+  let editorSettings = { shiftFollowing: true, defaultTrackType: 'single' };
+  let copiedTrain = null;
+  let copiedTrainId = null;
 let project = null;
 let currentView = 'down';
 let zoom = 1.0;
@@ -554,6 +635,9 @@ function saveShortcuts() { localStorage.setItem(SHORTCUT_KEY, JSON.stringify(sho
 function formatKey(k) { return k.toLowerCase(); }
 
 function openSettingsModal() {
+    loadEditorSettings();
+    const shiftToggle = document.getElementById('shiftFollowingToggle');
+    if (shiftToggle) shiftToggle.checked = editorSettings.shiftFollowing;
   document.getElementById('btn-sc-pass').textContent = shortcuts.pass.toUpperCase();
   document.getElementById('btn-sc-other').textContent = shortcuts.other.toUpperCase();
   document.getElementById('btn-sc-stop').textContent = shortcuts.stop.toUpperCase();
@@ -569,7 +653,10 @@ function captureKey(e, action) {
   shortcuts[action] = keyName; e.target.textContent = keyName.toUpperCase(); saveShortcuts();
 }
 
-let historyStack = [];
+function loadEditorSettings(){ try { editorSettings = {...editorSettings, ...JSON.parse(localStorage.getItem(EDITOR_SETTINGS_KEY)||'{}')}; } catch(e){} const el=document.getElementById('shiftFollowingToggle');if(el)el.checked=editorSettings.shiftFollowing;const track=document.querySelector(`input[name="defaultTrackType"][value="${editorSettings.defaultTrackType||'single'}"]`);if(track)track.checked=true; }
+  function saveEditorSettings(){const el=document.getElementById('shiftFollowingToggle');editorSettings.shiftFollowing=el?el.checked:true;const track=document.querySelector('input[name="defaultTrackType"]:checked');editorSettings.defaultTrackType=track?track.value:(editorSettings.defaultTrackType||'single');localStorage.setItem(EDITOR_SETTINGS_KEY,JSON.stringify(editorSettings));}
+  function initMobileNavigation(){ const btn=document.getElementById('editorHamburger'), nav=document.getElementById('editorMobileNav'); if(!btn||!nav)return; btn.addEventListener('click',()=>{const open=nav.classList.toggle('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));}); nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');}}); }
+  let historyStack = [];
 let historyIndex = -1;
 let isUndoAction = false;
 function pushHistory() {
@@ -589,7 +676,7 @@ function undo() {
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-window.addEventListener('load', ()=>{ loadShortcuts(); loadCurrentProject(); initColorPicker(); });
+window.addEventListener('load', ()=>{ loadShortcuts(); loadEditorSettings(); initMobileNavigation(); initEditorMenuState(); initSidebarResizer(); loadCurrentProject(); initColorPicker();  });
 window.addEventListener('resize', ()=>{ if(currentView === 'diagram') drawDiagram(); });
 
 document.addEventListener('keydown', function(e) {
@@ -650,10 +737,11 @@ function exportPNG() {
     const table = document.getElementById('tt-' + currentView);
     if (!table) return;
     const bgColor = getComputedStyle(document.body).getPropertyValue('--bg2').trim();
-    html2canvas(table, { backgroundColor: bgColor, scale: 2, useCORS: true }).then(cvs => {
+    document.body.classList.add('exporting');
+    html2canvas(table, { backgroundColor: bgColor, scale: 2, useCORS: true, ignoreElements: el => el.classList && (el.classList.contains('train-edge-insert') || el.classList.contains('station-insert-wrap')) }).then(cvs => {
       const a = document.createElement('a'); const dirName = currentView === 'down' ? '下り' : '上り';
       a.download = `${project.name || 'timetable'}_${dirName}.png`; a.href = cvs.toDataURL('image/png'); a.click();
-    });
+    }).finally(() => document.body.classList.remove('exporting'));
   }
 }
 
@@ -723,7 +811,26 @@ function renameProject() {
   const newName = prompt('路線名を入力してください', project.name);
   if (newName !== null && newName.trim() !== '') { project.name = newName.trim(); updateTitleUI(); saveProject(true); pushHistory(); }
 }
-function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('mobileOverlay').classList.toggle('show'); }
+
+function initSidebarResizer(){
+ const sidebar=document.getElementById('sidebar'),handle=document.getElementById('sidebarResizer'),workspace=document.getElementById('workspace');if(!sidebar||!handle||!workspace)return;
+ const clampWidth=v=>Math.max(190,Math.min(v,Math.min(window.innerWidth*.55,620)));
+ const applyWidth=v=>{const width=clampWidth(v);sidebar.style.setProperty('width',width+'px','important');sidebar.style.setProperty('flex-basis',width+'px','important');sidebar.style.setProperty('--sidebar-width',width+'px');localStorage.setItem('diastar_sidebar_width',String(Math.round(width)));window.dispatchEvent(new Event('resize'));};
+ const saved=parseInt(localStorage.getItem('diastar_sidebar_width'),10);applyWidth(Number.isFinite(saved)?saved:260);
+ let dragging=false,startX=0,startWidth=0;
+ const move=e=>{if(!dragging)return;applyWidth(startWidth+(e.clientX-startX));};
+ const stop=()=>{if(!dragging)return;dragging=false;handle.classList.remove('dragging');document.body.classList.remove('resizing-panes');window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',stop);};
+ handle.addEventListener('pointerdown',e=>{if(window.matchMedia('(max-width:950px)').matches||sidebar.classList.contains('collapsed'))return;dragging=true;startX=e.clientX;startWidth=sidebar.getBoundingClientRect().width;handle.classList.add('dragging');document.body.classList.add('resizing-panes');window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);e.preventDefault();});
+ handle.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();applyWidth(sidebar.getBoundingClientRect().width+(e.key==='ArrowRight'?20:-20));}});
+}
+function initEditorMenuState(){const sidebar=document.getElementById('sidebar'),btn=document.getElementById('editorMenuToggle');const desktop=!window.matchMedia('(max-width:950px)').matches;const open=desktop&&!sidebar.classList.contains('collapsed');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'駅設定を閉じる':'駅設定を開く');}
+function toggleSidebar(){
+  const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('mobileOverlay'),btn=document.getElementById('editorMenuToggle');
+  const mobile=window.matchMedia('(max-width:950px)').matches;
+  let open;
+  if(mobile){open=sidebar.classList.toggle('open');overlay.classList.toggle('show',open);}else{sidebar.classList.toggle('collapsed');open=!sidebar.classList.contains('collapsed');}
+  btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'駅設定を閉じる':'駅設定を開く');
+}
 
 function switchMainView(view){
   currentView = view;
@@ -757,72 +864,60 @@ function openColorPicker(e, trainId) {
   picker.style.top = (rect.bottom + window.scrollY + 5) + 'px'; picker.style.left = (rect.left + window.scrollX - 20) + 'px';
 }
 
-function renderStations(){
-  const el=document.getElementById('stationList'); el.innerHTML='';
-  (project.stations||[]).forEach((s,i)=>{
-    const row = document.createElement('div'); row.className = 'station-item'; row.draggable = true;
-    row.innerHTML=`<span class="station-drag">≡</span>
-      <input class="station-input" value="${esc(s.name)}" onchange="updateStation(${i},'name',this.value)">
-      <button class="icon-btn danger" onclick="removeStation(${i})">✕</button>`;
-    row.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', i));
-    row.addEventListener('dragover', e => e.preventDefault());
-    row.addEventListener('drop', e => {
-      const from = parseInt(e.dataTransfer.getData('text/plain')), to = i;
-      if (from !== to && !isNaN(from)) {
-        const item = project.stations.splice(from, 1)[0]; project.stations.splice(to, 0, item);
-        project.trains.forEach(tr => { if(tr.times.length > Math.max(from, to)) { const t = tr.times.splice(from, 1)[0]; tr.times.splice(to, 0, t); } });
-        renderAll(); saveProject(true); pushHistory();
-      }
-    });
-    el.appendChild(row);
-    
-    if (i < project.stations.length - 1) {
-      const tt = document.createElement('div');
-      tt.className = 'track-toggle ' + (s.trackType === 'double' ? 'double-track' : 'single-track');
-      tt.innerHTML = s.trackType === 'double' ? '‖ 複線区間' : '｜ 単線区間';
-      tt.onclick = () => {
-        s.trackType = s.trackType === 'double' ? 'single' : 'double';
-        saveProject(true); pushHistory(); renderStations(); 
-        if(document.getElementById('collisionToggle') && document.getElementById('collisionToggle').checked) drawDiagram();
-      };
-      el.appendChild(tt);
-    }
-  });
-  updateStatusBar();
+function getDefaultTrackType(){try{const saved=JSON.parse(localStorage.getItem(EDITOR_SETTINGS_KEY)||'{}');const value=saved.defaultTrackType||editorSettings.defaultTrackType||'single';return value==='double'?'double':'single';}catch(_){return editorSettings.defaultTrackType==='double'?'double':'single';}}
+  function createStationInsertControl(index){
+    const wrap=document.createElement('div'); wrap.className='station-insert-wrap';
+    wrap.innerHTML='<span class="station-insert-line"></span><button type="button" class="station-insert-btn" aria-label="この位置に駅を追加">＋</button><span class="station-insert-line"></span>';
+    wrap.querySelector('button').onclick=()=>insertStationAt(index); return wrap;
+  }
+  function renderStations(){
+    const el=document.getElementById('stationList'); el.innerHTML='';
+    el.appendChild(createStationInsertControl(0));
+    (project.stations||[]).forEach((s,i)=>{
+      const row=document.createElement('div'); row.className='station-item'; row.draggable=true;
+      row.innerHTML=`<span class="station-drag">≡</span><input class="station-input" value="${esc(s.name)}" onchange="updateStation(${i},'name',this.value)"><button class="icon-btn danger" onclick="removeStation(${i})" aria-label="${esc(s.name)}を削除">✕</button>`;
+      row.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',i)); row.addEventListener('dragover',e=>e.preventDefault());
+      row.addEventListener('drop',e=>{const from=parseInt(e.dataTransfer.getData('text/plain')),to=i;if(from!==to&&!isNaN(from)){const item=project.stations.splice(from,1)[0];project.stations.splice(to,0,item);project.trains.forEach(tr=>{const td=tr.times.splice(from,1)[0];tr.times.splice(to,0,td)});renderAll();saveProject(true);pushHistory();}});
+      el.appendChild(row);
+      if(i<project.stations.length-1){const tt=document.createElement('div');tt.className='track-toggle '+(s.trackType==='double'?'double-track':'single-track');tt.innerHTML=s.trackType==='double'?'‖ 複線区間':'｜ 単線区間';tt.onclick=()=>{s.trackType=s.trackType==='double'?'single':'double';saveProject(true);pushHistory();renderStations();if(document.getElementById('collisionToggle')?.checked)drawDiagram();};el.appendChild(tt);}
+      el.appendChild(createStationInsertControl(i+1));
+    }); updateStatusBar();
+  }
+  function insertStationAt(index){
+  const safeIndex=Math.max(0,Math.min(Number(index),project.stations.length));
+  project.stations.splice(safeIndex,0,{name:'新しい駅',trackType:getDefaultTrackType()});
+  project.trains.forEach(tr=>{if(!Array.isArray(tr.times))tr.times=[];tr.times.splice(safeIndex,0,{arr:'',dep:''});});
+  saveProject(true);pushHistory();renderAll();
+  requestAnimationFrame(()=>{const inputs=document.querySelectorAll('#stationList .station-input');const target=inputs[safeIndex];if(target){target.focus();target.select();}});
+  showToast(`${safeIndex+1}番目に新しい駅を追加しました`);
 }
-
 function addStation(){
   const inp = document.getElementById('newStationInput'); const name = inp.value.trim(); 
   if(!name) return;
-  project.stations.push({name: name, trackType: 'single'});
+  project.stations.push({name:name,trackType:getDefaultTrackType()});
   project.trains.forEach(tr => tr.times.push({arr:'', dep:''}));
   inp.value = ''; renderAll(); saveProject(true); pushHistory(); inp.focus();
 }
 
-function removeStation(i){
-  if(!confirm('駅を削除しますか？')) return;
-  project.stations.splice(i,1); 
-  project.trains.forEach(tr => { if(tr.times.length > i) tr.times.splice(i,1); });
-  renderAll(); saveProject(true); pushHistory();
-}
+function removeStation(i){const station=project.stations[i];showActionDialog({type:'delete',title:'駅を削除',message:`「${station?.name||'この駅'}」を削除します。全列車の該当時刻も削除されます。`,confirmText:'削除',onConfirm:()=>{project.stations.splice(i,1);project.trains.forEach(tr=>{if(tr.times.length>i)tr.times.splice(i,1);});renderAll();saveProject(true);pushHistory();}});}
 function updateStation(i,key,val){ project.stations[i][key]=val; renderTimetables(); saveProject(true); pushHistory(); }
 
 // ===== 列車の追加 =====
-function addTrain(dir) {
-  const newTrain = {
-    id: 't' + Date.now().toString(36),
-    name: '',
-    type: '',
-    dir: dir,
-    color: COLORS[project.trains.filter(t => t.dir === dir).length % COLORS.length],
-    times: project.stations.map(() => ({ arr: '', dep: '' }))
-  };
-  project.trains.push(newTrain);
-  saveProject(true);
-  pushHistory();
-  renderAll();
+function addTrain(dir, dirIndex = null){return insertNewTrainAt(dir,dirIndex===null?project.trains.filter(t=>t.dir===dir).length:dirIndex);}
+function insertNewTrainAt(dir,dirIndex){
+  const same=project.trains.filter(t=>t.dir===dir);
+  const localIndex=Math.max(0,Math.min(Number(dirIndex),same.length));
+  const newTrain={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:'',type:'',dir,color:COLORS[same.length%COLORS.length],times:project.stations.map(()=>({arr:'',dep:''}))};
+  let globalIndex;
+  if(same.length===0){globalIndex=project.trains.length;}
+  else if(localIndex<same.length){globalIndex=project.trains.indexOf(same[localIndex]);}
+  else{globalIndex=project.trains.indexOf(same[same.length-1])+1;}
+  project.trains.splice(globalIndex,0,newTrain);
+  saveProject(true);pushHistory();renderAll();
+  requestAnimationFrame(()=>{const table=document.getElementById('tt-'+dir);const names=table?.querySelectorAll('.th-name-input');const target=names?.[localIndex];if(target){target.focus();target.select();}});
+  showToast(`${localIndex+1}列目に新しい列車を追加しました`);
+  return newTrain;
 }
-
 // ===== 列車の種別・列車名の更新 =====
 function updateTrain(id, key, val) {
   const t = project.trains.find(x => x.id === id);
@@ -832,25 +927,12 @@ function updateTrain(id, key, val) {
   pushHistory();
 }
 
-let copiedTrainTimes = null;
-function copyTrain(id) {
-  const t = project.trains.find(x => x.id === id);
-  if(t) { copiedTrainTimes = JSON.parse(JSON.stringify(t.times)); alert(`列車「${t.name}」の時刻をコピーしました。`); }
-}
-function pasteTrain(id) {
-  if(!copiedTrainTimes) { alert('先に「⎘(コピー)」ボタンを押してください。'); return; }
-  const t = project.trains.find(x => x.id === id);
-  if(t && confirm(`「${t.name}」の時刻を上書きしますか？`)) { t.times = JSON.parse(JSON.stringify(copiedTrainTimes)); saveProject(true); pushHistory(); renderAll(); }
-}
-function duplicateTrain(id) {
-  const t = project.trains.find(x => x.id === id); if(!t) return;
-  const newTrain = JSON.parse(JSON.stringify(t)); newTrain.id = 't' + Date.now().toString(36); newTrain.name += ' (コピー)';
-  project.trains.splice(project.trains.findIndex(x => x.id === id) + 1, 0, newTrain); saveProject(true); pushHistory(); renderAll();
-}
-function deleteTrain(id){
-  if(confirm('この列車を削除しますか？')) { project.trains = project.trains.filter(t=>t.id!==id); renderTimetables(); updateStatusBar(); saveProject(true); pushHistory(); }
-}
-
+function copyTrain(id){const t=project.trains.find(x=>x.id===id);if(!t)return;copiedTrain=JSON.parse(JSON.stringify(t));copiedTrainId=id;renderTimetables();showToast(`列車「${t.name||t.id}」をコピーしました`);}
+  function clearCopiedTrain(showMessage=true){if(!copiedTrain&&!copiedTrainId)return;copiedTrain=null;copiedTrainId=null;renderTimetables();if(showMessage)showToast('コピー状態を解除しました');}
+function pasteTrain(id){if(!copiedTrain){showActionDialog({type:'paste',title:'列車を貼り付けられません',message:'先にコピーする列車を選択してください。',confirmText:'閉じる',hideCancel:true,onConfirm:()=>{}});return;}const target=project.trains.find(x=>x.id===id);if(!target)return;showActionDialog({type:'paste',title:'列車を貼り付け',message:`「${target.name||target.id}」をコピーした列車の内容で上書きします。`,confirmText:'貼り付け',onConfirm:()=>{const keepId=target.id,keepDir=target.dir;Object.assign(target,JSON.parse(JSON.stringify(copiedTrain)),{id:keepId,dir:keepDir});saveProject(true);pushHistory();renderAll();}});}
+function pasteTrainAt(dir,dirIndex){if(!copiedTrain){addTrain(dir,dirIndex);return;}const t=JSON.parse(JSON.stringify(copiedTrain));t.id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);t.dir=dir;t.times=(t.times||[]).slice(0,project.stations.length);while(t.times.length<project.stations.length)t.times.push({arr:'',dep:''});const same=project.trains.filter(x=>x.dir===dir);const anchor=same[dirIndex];const globalIndex=anchor?project.trains.indexOf(anchor):project.trains.length;project.trains.splice(globalIndex,0,t);saveProject(true);pushHistory();renderAll();}
+  function showToast(message){let el=document.getElementById('editorToast');if(!el){el=document.createElement('div');el.id='editorToast';el.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12000;background:#202020;color:#fff;padding:10px 16px;border-radius:6px!important;font-weight:700';document.body.appendChild(el);}el.textContent=message;el.hidden=false;clearTimeout(el._timer);el._timer=setTimeout(()=>el.hidden=true,1800);}
+  function deleteTrain(id){const t=project.trains.find(x=>x.id===id);if(!t)return;showActionDialog({type:'delete',title:'列車を削除',message:`「${t.name||t.id}」を削除します。この操作は「元に戻す」で取り消せます。`,confirmText:'削除',onConfirm:()=>{project.trains=project.trains.filter(x=>x.id!==id);renderTimetables();updateStatusBar();saveProject(true);pushHistory();}});}
 // ===== 列車列のドラッグ並び替え =====
 let draggingTrainId = null;
 
@@ -884,82 +966,22 @@ function dragTrainDrop(e, targetId) {
 }
 
 function renderTimetables(){ renderTable('down'); renderTable('up'); }
+function pasteCopiedTrainAtEnd(dir){
+  if(!copiedTrain){showActionDialog({type:'paste',title:'貼り付ける列車がありません',message:'先に時刻表の列車をコピーしてください。',confirmText:'閉じる',hideCancel:true,onConfirm:()=>{}});return;}
+  const same=project.trains.filter(t=>t.dir===dir);const localIndex=same.length;const t=JSON.parse(JSON.stringify(copiedTrain));t.id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);t.dir=dir;t.times=(t.times||[]).slice(0,project.stations.length);while(t.times.length<project.stations.length)t.times.push({arr:'',dep:''});const last=same[same.length-1];const globalIndex=last?project.trains.indexOf(last)+1:project.trains.length;project.trains.splice(globalIndex,0,t);saveProject(true);pushHistory();renderAll();showToast('コピーした列車を末尾に貼り付けました');}
+function applyCopiedTrainOutline(table,trains){table.querySelectorAll('[data-train-id]').forEach(el=>el.classList.toggle('copied-train-cell',el.dataset.trainId===copiedTrainId));}
+function trainEdgeZone(dir,index,start=false){return `<span class="train-edge-zone${start?' start':''} no-print"><button type="button" onclick="event.stopPropagation();insertNewTrainAt('${dir}',${index})" aria-label="${index}番目の位置に列車を追加">＋</button></span>`;}
 function renderTable(dir){
-  const table = document.getElementById('tt-'+dir);
-  const trains = project.trains.filter(t=>t.dir===dir);
-  const stations = project.stations;
-  
-  let thead = `<thead><tr><th class="st-col" style="border-bottom:none;"></th><th class="st-type" style="border-bottom:none;"></th>`;
-  trains.forEach(t=>{
-    thead+=`<th class="train-col" draggable="true"
-      ondragstart="dragTrainStart(event,'${t.id}')"
-      ondragend="this.style.opacity='1'"
-      ondragover="dragTrainOver(event)"
-      ondrop="dragTrainDrop(event,'${t.id}')">
-      <div class="train-drag-handle" title="ドラッグで列を移動">≡</div>
-      <div class="train-actions">
-        <button class="act-btn" onclick="copyTrain('${t.id}')" title="コピー (Copy)">⎘</button>
-        <button class="act-btn" onclick="pasteTrain('${t.id}')" title="貼付 (Paste)">↳</button>
-        <button class="act-btn" onclick="duplicateTrain('${t.id}')" title="複製 (Duplicate)">⧉</button>
-        <button class="act-btn danger" onclick="deleteTrain('${t.id}')" title="削除 (Delete)">✕</button>
-      </div>
-    </th>`;
-  });
-  thead += `<th class="train-col"><button class="add-train-btn" onclick="addTrain('${dir}')">＋追加</button></th></tr>`;
-  
-  thead += `<tr><th class="st-col" style="border-bottom:none;border-top:none;"></th><th class="st-type" style="border-bottom:none;border-top:none;"></th>`;
-  trains.forEach(t=>thead+=`<th class="train-col"><div class="color-dot" style="background:${t.color}" onclick="openColorPicker(event, '${t.id}')"></div></th>`);
-  thead += `<th></th></tr>`;
-  
-  thead += `<tr><th class="st-col" style="border-bottom:none;border-top:none;">種別</th><th class="st-type" style="border-bottom:none;border-top:none;"></th>`;
-  trains.forEach(t=>thead+=`<th class="train-col"><textarea class="th-input th-type-input" placeholder="普通" onchange="updateTrain('${t.id}','type',this.value)">${esc(t.type)}</textarea></th>`);
-  thead += `<th></th></tr>`;
-  
-  thead += `<tr><th class="st-col" style="border-top:none;">列車名</th><th class="st-type" style="border-top:none;"></th>`;
-  trains.forEach(t=>thead+=`<th class="train-col"><textarea class="th-input th-name-input" placeholder="列車名" onchange="updateTrain('${t.id}','name',this.value)">${esc(t.name)}</textarea></th>`);
-  thead += `<th></th></tr></thead>`;
-  
-  let tbody = `<tbody>`;
-  const displayStations = dir === 'down' ? stations.map((s,i)=>({s, i})) : [...stations].map((s,i)=>({s, i})).reverse();
-  
-  displayStations.forEach(({s, i})=>{
-    const rIdxArr = i * 2;
-    const rIdxDep = i * 2 + 1;
-    
-    tbody += `<tr><th class="st-col" style="border-bottom:none;">${esc(s.name)}</th><th class="st-type">着</th>`;
-    trains.forEach(t=>{
-      const vA = t.times[i].arr || ''; 
-      const vD = t.times[i].dep || ''; 
-      const pA = PASS_MARKS.includes(vA);
-      const pD = PASS_MARKS.includes(vD);
-      const fullPass = (pA && pD) || (pA && vD === '') || (pD && vA === '');
-      
-      if (fullPass) {
-        const pm = pA ? vA : vD;
-        tbody += `<td class="train-col" rowspan="2"><input class="time-input pass" type="text" data-tid="${t.id}" data-rid="${rIdxArr}" value="${pm}" placeholder="・・" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)"></td>`;
-      } else {
-        tbody += `<td class="train-col"><input class="time-input ${pA?'pass':''}" type="text" data-tid="${t.id}" data-rid="${rIdxArr}" value="${vA}" placeholder="・・" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)"></td>`;
-      }
-    }); 
-    tbody += `<td></td></tr>`;
-    
-    tbody += `<tr><th class="st-col" style="border-top:none;"></th><th class="st-type">発</th>`;
-    trains.forEach(t=>{
-      const vA = t.times[i].arr || ''; 
-      const vD = t.times[i].dep || ''; 
-      const pA = PASS_MARKS.includes(vA);
-      const pD = PASS_MARKS.includes(vD);
-      const fullPass = (pA && pD) || (pA && vD === '') || (pD && vA === '');
-      
-      if (!fullPass) {
-        tbody += `<td class="train-col"><input class="time-input ${pD?'pass':''}" type="text" data-tid="${t.id}" data-rid="${rIdxDep}" value="${vD}" placeholder="・・" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'dep',this)"></td>`;
-      }
-    }); 
-    tbody += `<td></td></tr>`;
-  });
-  tbody += `</tbody>`; table.innerHTML = thead + tbody;
+ const table=document.getElementById('tt-'+dir),trains=project.trains.filter(t=>t.dir===dir),stations=project.stations;
+ let thead='<thead><tr><th class="st-col"></th><th class="st-type"></th>';
+ trains.forEach((t,i)=>{thead+=`<th class="train-col" data-train-id="${t.id}" draggable="true" ondragstart="dragTrainStart(event,'${t.id}')" ondragend="this.style.opacity='1'" ondragover="dragTrainOver(event)" ondrop="dragTrainDrop(event,'${t.id}')">${i===0?trainEdgeZone(dir,0,true):''}<div class="train-drag-handle" title="ドラッグで列を移動">≡</div><div class="train-actions"><button class="act-btn" onclick="copyTrain('${t.id}')">コピー</button><button class="act-btn" onclick="pasteTrain('${t.id}')">貼り付け</button><button class="act-btn danger" onclick="deleteTrain('${t.id}')">削除</button></div>${trainEdgeZone(dir,i+1)}</th>`;});
+ thead+=`<th class="train-col terminal-action-col no-print"><div class="train-drag-handle terminal-label" aria-hidden="true">&nbsp;</div><div class="train-actions terminal-actions"><button class="act-btn paste-terminal" onclick="pasteCopiedTrainAtEnd('${dir}')">貼り付け</button><button class="act-btn new-train-action" onclick="insertNewTrainAt('${dir}',${trains.length})">＋ 新規</button></div></th></tr>`;
+ thead+='<tr><th class="st-col"></th><th class="st-type"></th>'+trains.map((t,i)=>`<th class="train-col" data-train-id="${t.id}"><div class="color-dot" style="background:${t.color}" onclick="openColorPicker(event,'${t.id}')"></div>${trainEdgeZone(dir,i+1)}</th>`).join('')+'<th class="terminal-action-col no-print terminal-empty"></th></tr>';
+ thead+='<tr><th class="st-col">種別</th><th class="st-type"></th>'+trains.map((t,i)=>`<th class="train-col" data-train-id="${t.id}"><textarea class="th-input th-type-input" placeholder="普通" onchange="updateTrain('${t.id}','type',this.value)">${esc(t.type)}</textarea>${trainEdgeZone(dir,i+1)}</th>`).join('')+'<th class="terminal-action-col no-print terminal-empty"></th></tr>';
+ thead+='<tr><th class="st-col">列車名</th><th class="st-type"></th>'+trains.map((t,i)=>`<th class="train-col" data-train-id="${t.id}"><textarea class="th-input th-name-input" placeholder="列車名" onchange="updateTrain('${t.id}','name',this.value)">${esc(t.name)}</textarea>${trainEdgeZone(dir,i+1)}</th>`).join('')+'<th class="terminal-action-col no-print terminal-empty"></th></tr></thead>';
+ let tbody='<tbody>';const display=dir==='down'?stations.map((s,i)=>({s,i})):[...stations].map((s,i)=>({s,i})).reverse();
+ display.forEach(({s,i})=>{const ra=i*2,rd=i*2+1;tbody+=`<tr><th class="st-col">${esc(s.name)}</th><th class="st-type">着</th>`;trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA===''),edge=trainEdgeZone(dir,ti+1);if(full){const pm=pA?vA:vD;tbody+=`<td class="train-data-cell" data-train-id="${t.id}" rowspan="2"><input class="time-input pass" data-tid="${t.id}" data-rid="${ra}" value="${pm}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;}else tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pA?'pass':''}" data-tid="${t.id}" data-rid="${ra}" value="${vA}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;});tbody+='<td class="terminal-action-col no-print terminal-empty"></td></tr><tr><th class="st-col"></th><th class="st-type">発</th>';trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA==='');if(!full)tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pD?'pass':''}" data-tid="${t.id}" data-rid="${rd}" value="${vD}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'dep',this)">${trainEdgeZone(dir,ti+1)}</td>`;});tbody+='<td class="terminal-action-col no-print terminal-empty"></td></tr>';});table.innerHTML=thead+tbody+'</tbody>';applyCopiedTrainOutline(table,trains);
 }
-
 function updateTime(id, stIdx, key, inputEl){
   const t = project.trains.find(x=>x.id===id); if(!t) return;
   const oldRaw = inputEl.dataset.old || ''; let newRaw = inputEl.value.trim();
@@ -974,8 +996,7 @@ function updateTime(id, stIdx, key, inputEl){
   if(key === 'arr' && PASS_MARKS.includes(newRaw) && t.times[stIdx].dep === '') t.times[stIdx].dep = newRaw;
   if(key === 'dep' && PASS_MARKS.includes(newRaw) && t.times[stIdx].arr === '') t.times[stIdx].arr = newRaw;
 
-  const shiftCheck = document.getElementById(t.dir === 'down' ? 'shiftDownCheck' : 'shiftUpCheck');
-  if (shiftCheck && shiftCheck.checked && oldRaw && newRaw && oldRaw !== newRaw && !PASS_MARKS.includes(newRaw) && !PASS_MARKS.includes(oldRaw)) {
+  if (editorSettings.shiftFollowing && oldRaw && newRaw && oldRaw !== newRaw && !PASS_MARKS.includes(newRaw) && !PASS_MARKS.includes(oldRaw)) {
     const oldM = timeToMin(oldRaw), newM = timeToMin(newRaw);
     if (oldM !== null && newM !== null) { shiftSubsequentTimes(t, stIdx, key, newM - oldM); }
   }
@@ -1017,176 +1038,14 @@ const ctx=canvas.getContext('2d');
 const D = { paddingLeft:100, paddingTop:60, paddingRight:40, paddingBottom:40, hourW:200, stationH:70, startHour:4, endHour:25 };
 
 function drawDiagram(){
-  const stations=project.stations||[]; const trains=project.trains||[];
-  const diagramW = (D.endHour-D.startHour) * D.hourW * zoom, diagramH = Math.max(1, stations.length - 1) * D.stationH * zoom;
-  
-  const viewEl = document.getElementById('view-diagram'); canvas.style.display = 'none';
-  const totalW = Math.max(D.paddingLeft + diagramW + D.paddingRight, viewEl.clientWidth);
-  const totalH = Math.max(D.paddingTop + diagramH + D.paddingBottom, viewEl.clientHeight);
-  canvas.style.display = 'block'; canvas.width = totalW; canvas.height = totalH;
-
-  const cBg=cssVar('--bg'), cBg2=cssVar('--bg2'), cText=cssVar('--text'), cText2=cssVar('--text2'), cBorder=cssVar('--border');
-
-  ctx.fillStyle=cBg; ctx.fillRect(0,0,totalW,totalH); ctx.fillStyle=cBg2; ctx.fillRect(0,0,D.paddingLeft,totalH);
-  ctx.strokeStyle=cBorder; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(D.paddingLeft,0); ctx.lineTo(D.paddingLeft,totalH); ctx.stroke();
-
-  for(let h=D.startHour; h<=D.endHour; h++){
-    const x = D.paddingLeft+(h*60-D.startHour*60)*(D.hourW*zoom/60);
-    ctx.strokeStyle=h%6===0 ? cBorder : cssVar('--border2'); ctx.lineWidth=h%6===0 ? 2 : 1;
-    ctx.beginPath(); ctx.moveTo(x,D.paddingTop-20); ctx.lineTo(x,totalH-D.paddingBottom); ctx.stroke();
-    if(h<D.endHour){
-      const xh = D.paddingLeft+((h*60+30)-D.startHour*60)*(D.hourW*zoom/60);
-      ctx.strokeStyle=cssVar('--border2'); ctx.lineWidth=1; ctx.setLineDash([4,4]);
-      ctx.beginPath(); ctx.moveTo(xh,D.paddingTop); ctx.lineTo(xh,totalH-D.paddingBottom); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle=cText2; ctx.font=`bold ${Math.round(14*zoom)}px 'Courier New',monospace`; ctx.textAlign='center'; ctx.textBaseline='bottom';
-      ctx.fillText((h%24).toString().padStart(2,'0'), x, D.paddingTop-6);
-    }
+    const stations=project.stations||[],trains=project.trains||[],diagramW=(D.endHour-D.startHour)*D.hourW*zoom,diagramH=Math.max(1,stations.length-1)*D.stationH*zoom,viewEl=document.getElementById('view-diagram');canvas.style.display='none';const totalW=Math.max(D.paddingLeft+diagramW+D.paddingRight,viewEl.clientWidth),totalH=Math.max(D.paddingTop+diagramH+D.paddingBottom,viewEl.clientHeight);canvas.style.display='block';canvas.width=totalW;canvas.height=totalH;const cBg=cssVar('--bg'),cBg2=cssVar('--bg2'),cText=cssVar('--text'),cText2=cssVar('--text2'),cBorder=cssVar('--border');ctx.fillStyle=cBg;ctx.fillRect(0,0,totalW,totalH);ctx.fillStyle=cBg2;ctx.fillRect(0,0,D.paddingLeft,totalH);
+    for(let h=D.startHour;h<=D.endHour;h++){const x=D.paddingLeft+(h*60-D.startHour*60)*(D.hourW*zoom/60);ctx.strokeStyle=h%6===0?cBorder:cssVar('--border2');ctx.lineWidth=h%6===0?2:1;ctx.beginPath();ctx.moveTo(x,D.paddingTop-20);ctx.lineTo(x,totalH-D.paddingBottom);ctx.stroke();if(h<D.endHour){const xh=D.paddingLeft+((h*60+30)-D.startHour*60)*(D.hourW*zoom/60);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(xh,D.paddingTop);ctx.lineTo(xh,totalH-D.paddingBottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cText2;ctx.font=`bold ${Math.round(14*zoom)}px monospace`;ctx.textAlign='center';ctx.fillText(String(h%24).padStart(2,'0'),x,D.paddingTop-7);}}
+    stations.forEach((s,si)=>{const y=D.paddingTop+si*D.stationH*zoom;ctx.strokeStyle=(si===0||si===stations.length-1)?cBorder:cssVar('--border2');ctx.beginPath();ctx.moveTo(D.paddingLeft,y);ctx.lineTo(D.paddingLeft+diagramW,y);ctx.stroke();ctx.fillStyle=cText;ctx.font=`bold ${Math.round(14*zoom)}px sans-serif`;ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(s.name,D.paddingLeft-12,y);});
+    const drawnLines=[],drawnLabels=[],labelMode=document.getElementById('diagramLabelMode')?.value||'full';
+    trains.forEach(tr=>{const ordered=[];const seq=tr.dir==='down'?[...stations.keys()]:[...stations.keys()].reverse();seq.forEach(si=>{const td=tr.times[si]||{},nonRoute=td.arr==='＝'||td.dep==='＝',arr=timeToMin(td.arr),dep=timeToMin(td.dep),m=dep??arr;if(m!==null)ordered.push({t:m,x:D.paddingLeft+(m-D.startHour*60)*(D.hourW*zoom/60),y:D.paddingTop+si*D.stationH*zoom,stIdx:si,nonRoute:false});else if(nonRoute)ordered.push({stIdx:si,y:D.paddingTop+si*D.stationH*zoom,nonRoute:true});});const timed=ordered.filter(p=>p.t!=null);if(timed.length<2)return;let prev=timed[0];for(let n=1;n<timed.length;n++){const next=timed[n],a=Math.min(prev.stIdx,next.stIdx),b=Math.max(prev.stIdx,next.stIdx),hasNonRoute=ordered.some(p=>p.nonRoute&&p.stIdx>=a&&p.stIdx<=b);ctx.strokeStyle=tr.color;ctx.lineWidth=2*zoom;ctx.setLineDash(hasNonRoute?[8*zoom,6*zoom]:[]);ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(next.x,next.y);ctx.stroke();ctx.setLineDash([]);if(!hasNonRoute&&prev.y!==next.y)drawnLines.push({train:tr,p1:prev,p2:next});prev=next;}if(labelMode!=='none'){const text=labelMode==='name'?tr.name:((tr.type||'')+' '+(tr.name||'')).trim();if(text){const p=timed[0];ctx.font=`bold ${Math.round(12*zoom)}px sans-serif`;ctx.fillStyle=tr.color;ctx.textAlign='left';ctx.fillText(text,p.x+4,p.y-7);}}});
+    const collisionToggle=document.getElementById('collisionToggle'),alertEl=document.getElementById('collisionAlert');if(collisionToggle?.checked){const list=[];for(let a=0;a<drawnLines.length;a++)for(let b=a+1;b<drawnLines.length;b++){const A=drawnLines[a],B=drawnLines[b];if(A.train.id===B.train.id)continue;const den=(A.p1.x-A.p2.x)*(B.p1.y-B.p2.y)-(A.p1.y-A.p2.y)*(B.p1.x-B.p2.x);if(!den)continue;const t=((A.p1.x-B.p1.x)*(B.p1.y-B.p2.y)-(A.p1.y-B.p1.y)*(B.p1.x-B.p2.x))/den,u=-((A.p1.x-A.p2.x)*(A.p1.y-B.p1.y)-(A.p1.y-A.p2.y)*(A.p1.x-B.p1.x))/den;if(t>0&&t<1&&u>0&&u<1){const x=A.p1.x+t*(A.p2.x-A.p1.x),y=A.p1.y+t*(A.p2.y-A.p1.y),si=Math.max(0,Math.min(stations.length-2,Math.floor((y-D.paddingTop)/(D.stationH*zoom)))),track=stations[si]?.trackType||'single';if(track==='double'&&A.train.dir!==B.train.dir)continue;const key=[A.train.id,B.train.id].sort().join('-')+'-'+si;if(list.some(x=>x.key===key))continue;list.push({key,st1:stations[si]?.name||'',st2:stations[si+1]?.name||'',trA:A.train,trB:B.train});ctx.fillStyle='rgba(220,38,38,.85)';ctx.beginPath();ctx.arc(x,y,6*zoom,0,Math.PI*2);ctx.fill();}}if(list.length){alertEl.innerHTML=`<div style="font-weight:bold;margin-bottom:8px">△ 衝突警告 (${list.length}件)</div><ul>${list.map(c=>`<li><b>${esc(c.st1)}〜${esc(c.st2)}</b><br>${esc(c.trA.name||c.trA.id)} と ${esc(c.trB.name||c.trB.id)}</li>`).join('')}</ul>`;alertEl.style.display='block';}else alertEl.style.display='none';}else if(alertEl)alertEl.style.display='none';
   }
-
-  stations.forEach((s,si)=>{
-    const y = D.paddingTop+si*D.stationH*zoom, isBound = (si===0 || si===stations.length-1);
-    ctx.strokeStyle=isBound ? cBorder : cssVar('--border2'); ctx.lineWidth=isBound ? 2 : 1;
-    ctx.beginPath(); ctx.moveTo(D.paddingLeft, y); ctx.lineTo(D.paddingLeft + diagramW, y); ctx.stroke();
-    ctx.fillStyle=cText; ctx.font=`bold ${Math.round(14*zoom)}px sans-serif`; ctx.textAlign='right'; ctx.textBaseline='middle';
-    ctx.fillText(s.name, D.paddingLeft-14, y);
-  });
-
-  const labelMode = document.getElementById('diagramLabelMode') ? document.getElementById('diagramLabelMode').value : 'full';
-  const drawnLabels = []; 
-  const drawnLines = []; 
-
-  trains.forEach(tr=>{
-    const pts=[];
-    const startIdx = tr.dir === 'down' ? 0 : stations.length - 1;
-    const endIdx = tr.dir === 'down' ? stations.length : -1;
-    const step = tr.dir === 'down' ? 1 : -1;
-
-    for (let si = startIdx; si !== endIdx; si += step) {
-      const t = tr.times[si]; if(!t) continue;
-      const mArr = timeToMin(t.arr), mDep = timeToMin(t.dep);
-      if(mArr!==null) pts.push({t: mArr, x:D.paddingLeft+(mArr-D.startHour*60)*(D.hourW*zoom/60), y:D.paddingTop+si*D.stationH*zoom, stIdx: si});
-      if(mDep!==null) pts.push({t: mDep, x:D.paddingLeft+(mDep-D.startHour*60)*(D.hourW*zoom/60), y:D.paddingTop+si*D.stationH*zoom, stIdx: si});
-    }
-
-    if(pts.length<2) return;
-    
-    for(let i=0; i<pts.length-1; i++) {
-      if(pts[i].y !== pts[i+1].y) {
-        drawnLines.push({ train: tr, p1: pts[i], p2: pts[i+1] });
-      }
-    }
-
-    ctx.strokeStyle = tr.color; ctx.lineWidth = 2 * zoom;
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-    for(let i=1; i<pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.stroke();
-    
-    if(labelMode !== 'none') {
-      let labelText = labelMode === 'name' ? tr.name : ((tr.type||'')+' '+tr.name).trim();
-      if(!labelText) return;
-
-      const startPt = pts[0];
-      ctx.font=`bold ${Math.round(12*zoom)}px sans-serif`;
-      
-      let lx = startPt.x + 4;
-      let ly = startPt.y - 6;
-      const textW = ctx.measureText(labelText).width;
-      const textH = 16 * zoom;
-
-      let isOverlap = true;
-      let attempts = 0;
-      while(isOverlap && attempts < 10) {
-        isOverlap = drawnLabels.some(l => lx < l.x + l.w && lx + textW > l.x && ly - textH < l.y && ly > l.y - l.h);
-        if(isOverlap) { ly += 14; attempts++; } 
-      }
-      drawnLabels.push({x: lx, y: ly, w: textW, h: textH});
-
-      ctx.fillStyle = cBg;
-      ctx.fillRect(lx - 2, ly - textH + 2, textW + 4, textH);
-      
-      ctx.fillStyle = tr.color; ctx.textAlign='left'; ctx.textBaseline='bottom';
-      ctx.fillText(labelText, lx, ly);
-    }
-  });
-
-  const collisionToggle = document.getElementById('collisionToggle');
-  const collisionAlert = document.getElementById('collisionAlert');
-  if (collisionToggle && collisionToggle.checked) {
-    let collisionList = [];
-    
-    for(let a=0; a < drawnLines.length; a++) {
-      for(let b=a+1; b < drawnLines.length; b++) {
-        const lineA = drawnLines[a];
-        const lineB = drawnLines[b];
-        
-        if (lineA.train.id === lineB.train.id) continue;
-        
-        let ta = (lineB.p1.x - lineB.p2.x) * (lineA.p1.y - lineB.p1.y) + (lineB.p1.y - lineB.p2.y) * (lineB.p1.x - lineA.p1.x);
-        let tb = (lineB.p1.x - lineB.p2.x) * (lineA.p2.y - lineB.p1.y) + (lineB.p1.y - lineB.p2.y) * (lineB.p1.x - lineA.p2.x);
-        let tc = (lineA.p1.x - lineA.p2.x) * (lineB.p1.y - lineA.p1.y) + (lineA.p1.y - lineA.p2.y) * (lineA.p1.x - lineB.p1.x);
-        let td = (lineA.p1.x - lineA.p2.x) * (lineB.p2.y - lineA.p1.y) + (lineA.p1.y - lineA.p2.y) * (lineA.p1.x - lineB.p2.x);
-
-        if (tc * td < 0 && ta * tb < 0) {
-          const r = Math.abs(ta) / (Math.abs(ta) + Math.abs(tb));
-          const crossX = lineA.p1.x + r * (lineA.p2.x - lineA.p1.x);
-          const crossY = lineA.p1.y + r * (lineA.p2.y - lineA.p1.y);
-          
-          let crossSt1 = '', crossSt2 = '';
-          let trackType = 'single';
-          for (let i=0; i<stations.length-1; i++) {
-            const y1 = D.paddingTop + i * D.stationH * zoom;
-            const y2 = D.paddingTop + (i+1) * D.stationH * zoom;
-            if (crossY >= y1 - 0.5 && crossY <= y2 + 0.5) {
-              crossSt1 = stations[i].name;
-              crossSt2 = stations[i+1].name;
-              trackType = stations[i].trackType || 'single';
-              break;
-            }
-          }
-
-          if (trackType === 'double' && lineA.train.dir !== lineB.train.dir) {
-            continue;
-          }
-
-          const key = [lineA.train.id, lineB.train.id].sort().join('-') + '-' + crossSt1 + '-' + crossSt2;
-          if (!collisionList.find(c => c.key === key)) {
-            collisionList.push({
-              key: key, st1: crossSt1, st2: crossSt2, trA: lineA.train, trB: lineB.train
-            });
-          }
-
-          ctx.fillStyle = 'rgba(220, 38, 38, 0.8)';
-          ctx.beginPath(); 
-          ctx.arc(crossX, crossY, 6 * zoom, 0, Math.PI*2); 
-          ctx.fill();
-          ctx.strokeStyle = '#fff'; 
-          ctx.lineWidth = 1; 
-          ctx.stroke();
-        }
-      }
-    }
-    
-    if (collisionAlert) {
-      if(collisionList.length > 0) {
-        let html = `<div style="font-weight:bold; font-size:14px; margin-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.5); padding-bottom:4px; display:flex; justify-content:space-between; align-items:center;"><span>△ 衝突警告 (${collisionList.length}件)</span><button style="background:transparent; border:none; color:#fff; cursor:pointer; font-size:16px;" onclick="document.getElementById('collisionAlert').style.display='none'">✕</button></div><ul style="padding-left:20px; margin:0; font-size:13px; line-height:1.5;">`;
-        collisionList.forEach(c => {
-          const nameA = c.trA.name ? c.trA.name : c.trA.id;
-          const nameB = c.trB.name ? c.trB.name : c.trB.id;
-          html += `<li style="margin-bottom:6px;"><b>${esc(c.st1)} 〜 ${esc(c.st2)} 間</b><br><span style="color:#ffd54f;">${esc(nameA)}</span> と <span style="color:#ffd54f;">${esc(nameB)}</span></li>`;
-        });
-        html += `</ul>`;
-        collisionAlert.innerHTML = html;
-        collisionAlert.style.display = 'block';
-      } else {
-        collisionAlert.style.display = 'none';
-      }
-    }
-  } else {
-    if(collisionAlert) collisionAlert.style.display = 'none';
-  }
-}
-
-function zoomIn(){ zoom=Math.min(zoom*1.25,3); drawDiagram(); }
+  function zoomIn(){ zoom=Math.min(zoom*1.25,3); drawDiagram(); }
 function zoomOut(){ zoom=Math.max(zoom/1.25,0.4); drawDiagram(); }
 function resetZoom(){ zoom=1; drawDiagram(); }
 function cssVar(name){ return getComputedStyle(document.body).getPropertyValue(name).trim(); }
@@ -1223,6 +1082,34 @@ function updateStatusBar(){
 }
 function renderAll(){ renderStations(); renderTimetables(); if(currentView==='diagram') drawDiagram(); }
 
-</script>
-</body>
+
+
+function showActionDialog({type='delete',title,message,confirmText='実行',hideCancel=false,onConfirm}){const dialog=document.getElementById('actionDialog'),symbol=document.getElementById('actionDialogSymbol'),ok=document.getElementById('actionDialogConfirm'),cancel=document.getElementById('actionDialogCancel');document.getElementById('actionDialogTitle').textContent=title;document.getElementById('actionDialogMessage').textContent=message;ok.textContent=confirmText;symbol.classList.toggle('paste',type==='paste');ok.classList.toggle('paste',type==='paste');cancel.hidden=hideCancel;dialog.hidden=false;const close=()=>{dialog.hidden=true;ok.onclick=null;cancel.onclick=null;cancel.hidden=false;};cancel.onclick=close;ok.onclick=()=>{close();onConfirm&&onConfirm();};dialog.onclick=e=>{if(e.target===dialog&&!hideCancel)close();};}
+function syncCollisionControls(checked){const a=document.getElementById('collisionToggle');if(a)a.checked=checked;}
+
+
+function flashToolControl(el,message){if(!el)return;el.classList.remove('is-done');el.classList.add('is-running');setTimeout(()=>{el.classList.remove('is-running');el.classList.add('is-done');document.getElementById('toolActionStatus').textContent=message||'設定を変更しました';setTimeout(()=>el.classList.remove('is-done'),900);},120);}
+function runToolAction(button,action,autoClose=true){flashToolControl(button,button.textContent.trim()+'を実行しました');try{action();}catch(err){document.getElementById('toolActionStatus').textContent='処理を完了できませんでした';console.error(err);return;}if(autoClose)setTimeout(closeMobileTools,650);}
+function toggleMobileTools(){const m=document.getElementById('mobileToolMenu'),b=document.getElementById('mobileMoreButton');if(!m||!b)return;const open=m.classList.toggle('open');b.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-pressed',String(open));if(open)document.getElementById('toolActionStatus').textContent='操作を選択してください';}
+function closeMobileTools(){const m=document.getElementById('mobileToolMenu'),b=document.getElementById('mobileMoreButton');if(m)m.classList.remove('open');if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-pressed','false');}}
+function syncCollisionToggle(checked){syncCollisionControls(checked);drawDiagram();}
+document.addEventListener('click',function(e){const m=document.getElementById('mobileToolMenu'),b=document.getElementById('mobileMoreButton');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))closeMobileTools();});
+
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&copiedTrainId){e.preventDefault();clearCopiedTrain();}});
+document.addEventListener('pointerup',function(e){
+  if(!copiedTrainId||!window.matchMedia('(hover:none),(pointer:coarse)').matches)return;
+  const insideCopied=e.target.closest(`[data-train-id="${copiedTrainId}"]`);
+  const copyAction=e.target.closest('.train-actions,.terminal-actions,.action-dialog,.mobile-tool-menu,#quick-input-menu,#colorPicker');
+  if(!insideCopied&&!copyAction)clearCopiedTrain(false);
+});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){
+    e.preventDefault();undo();showToast('元に戻しました');
+  }
+});
+
+window.addEventListener('beforeprint',()=>document.body.classList.add('exporting'));
+window.addEventListener('afterprint',()=>document.body.classList.remove('exporting'));
+</script></body>
 </html>
