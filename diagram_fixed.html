@@ -403,11 +403,120 @@ body.exporting .train-edge-zone,body.exporting .final-add-col,body.exporting .st
 @media print{.terminal-action-col{display:none!important}.copied-train-cell{outline:none!important}}
 
 
-/* ===== Screenshot-based copy, terminal grid, and station controls fixes ===== */
-.terminal-action-col{box-sizing:border-box!important;width:88px!important;min-width:88px!important;max-width:88px!important;border:1px solid var(--border)!important;background:var(--bg2)!important;padding:0!important;vertical-align:middle!important}.paper-table thead .terminal-action-col{background:var(--tt-header)!important}.terminal-empty{height:auto!important;min-height:32px!important;background:var(--bg2)!important}.terminal-label{height:27px!important;min-height:27px!important;color:transparent!important;user-select:none}.terminal-actions{border-bottom:1px solid var(--border)!important}.terminal-actions .act-btn{margin:0!important}
-.side-body{padding-bottom:32px!important}.add-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;align-items:stretch!important;width:100%!important}.add-row .add-input{min-width:0!important;width:100%!important}.add-row .permanent-add{min-width:96px!important;max-width:112px!important;padding:6px 8px!important;white-space:normal!important;line-height:1.35!important}.station-item{width:100%!important}.station-input{min-width:0!important}.station-insert-wrap:last-child .station-insert-btn{max-width:calc(100% - 24px)!important;white-space:nowrap!important}
-.copied-train-cell{outline:2px dashed var(--accent)!important;outline-offset:-3px!important}.copy-cancel-hint{display:none}
-@media(max-width:950px){.terminal-action-col{width:82px!important;min-width:82px!important;max-width:82px!important}.side-body{padding-bottom:74px!important}.add-row{grid-template-columns:1fr!important}.add-row .permanent-add{width:100%!important;max-width:none!important}.station-insert-wrap:last-child .station-insert-btn{max-width:100%!important}}
+/* ===== Mobile/tablet timetable refinement + following insertion rail ===== */
+:root{--mobile-safe-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.mobile-insert-rail{display:none}
+@media(max-width:950px){
+ #view-container{overscroll-behavior:contain}
+ .timetable-wrapper{padding-bottom:var(--mobile-safe-bottom)!important}
+ #view-diagram{padding-bottom:var(--mobile-safe-bottom)!important}
+ .paper-table .st-col{z-index:90!important;box-shadow:2px 0 0 var(--border)}
+ .paper-table .st-type{z-index:89!important;box-shadow:1px 0 0 var(--border)}
+ .paper-table thead .st-col,.paper-table thead .st-type{z-index:95!important}
+ .train-col{width:64px!important;min-width:64px!important;max-width:64px!important}
+ .terminal-action-col{width:68px!important;min-width:68px!important;max-width:68px!important}
+ .act-btn{min-width:0!important;padding:4px 2px!important;font-size:10px!important;height:32px!important}
+ .th-input{font-size:11px!important}.time-input{font-size:12px!important}
+ /* Existing per-cell marks are hidden. The following rail is the only insertion UI. */
+ .paper-table .train-edge-zone{display:none!important}
+ .mobile-insert-rail{display:block;position:sticky;bottom:calc(var(--mobile-safe-bottom) - 74px);height:34px;margin-top:-34px;z-index:160;pointer-events:none;background:linear-gradient(to bottom,transparent 0,rgba(255,255,255,.82) 45%,rgba(255,255,255,.96) 100%);border-bottom:1px solid var(--border2)}
+ body[data-theme="dark"] .mobile-insert-rail{background:linear-gradient(to bottom,transparent 0,rgba(20,20,20,.82) 45%,rgba(20,20,20,.96) 100%)}
+ .mobile-insert-rail button{position:absolute;top:5px;width:25px;height:25px;transform:translateX(-50%);padding:0;border:1px solid var(--accent);background:var(--bg2);color:var(--accent);font-size:15px;font-weight:800;line-height:21px;border-radius:3px!important;box-shadow:0 2px 7px rgba(0,0,0,.18);pointer-events:auto}
+ .mobile-insert-rail button:active{background:var(--accent);color:#fff;transform:translateX(-50%) scale(.94)}
+}
+@media(max-width:600px){
+ .paper-table .st-col{width:94px!important;max-width:94px!important;left:0!important;padding:0 6px!important}
+ .paper-table .st-type{left:94px!important;width:26px!important;min-width:26px!important}
+ .train-col{width:58px!important;min-width:58px!important;max-width:58px!important}
+ .terminal-action-col{width:62px!important;min-width:62px!important;max-width:62px!important}
+ .timetable-wrapper{padding:4px 4px var(--mobile-safe-bottom)!important}
+ .view-tabs{position:relative;z-index:120}
+ .diagram-toolbar{position:sticky!important;top:0!important;z-index:130!important;display:grid!important;grid-template-columns:repeat(3,auto)!important;padding:6px 8px!important;gap:5px!important}
+ .diagram-toolbar .tb-sep{display:none!important}.diagram-toolbar span{margin-left:0!important}.diagram-toolbar select{max-width:132px!important}
+}
+@media print{.mobile-insert-rail{display:none!important}}
+
+
+/* ===== Lower mobile insertion rail and extra browser-chrome clearance ===== */
+:root{--mobile-safe-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+@media(max-width:950px){
+ .timetable-wrapper{padding-bottom:calc(var(--mobile-safe-bottom) + 52px)!important}
+ #view-diagram{padding-bottom:calc(var(--mobile-safe-bottom) + 52px)!important}
+ .mobile-insert-rail{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;height:42px!important;margin-top:-42px!important;background:var(--bg2)!important;border-top:1px solid var(--border2)!important;border-bottom:1px solid var(--border2)!important;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+ .mobile-insert-rail button{top:8px!important}
+}
+@media(max-width:600px){
+ .timetable-wrapper{padding-bottom:calc(var(--mobile-safe-bottom) + 60px)!important}
+ .mobile-insert-rail{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+}
+
+
+/* ===== Keep following plus controls on the timetable grid line ===== */
+@media(max-width:950px){
+ .timetable-wrapper{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
+ #view-diagram{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
+ .mobile-insert-rail{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;height:22px!important;margin-top:-22px!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+ .mobile-insert-rail:before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid var(--border);z-index:0}
+ .mobile-insert-rail button{top:1px!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;font-size:12px!important;line-height:15px!important;padding:0!important;border-radius:2px!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;z-index:1!important}
+ .terminal-label{font-size:0!important;color:transparent!important;height:27px!important}
+ .terminal-label::before{content:""!important}
+}
+@media(max-width:600px){
+ .timetable-wrapper{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))!important}
+ .mobile-insert-rail{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+}
+
+
+/* ===== Both timetable rails and station-add row visibility ===== */
+@media(max-width:950px){
+ #view-down,#view-up{position:relative!important;overflow-x:auto!important;overflow-y:visible!important}
+ #view-down>.mobile-insert-rail,#view-up>.mobile-insert-rail{display:block!important}
+ #sidebar .add-row{display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;gap:6px!important;width:100%!important;padding-right:2px!important;box-sizing:border-box!important}
+ #sidebar .add-input{width:100%!important;min-width:0!important;max-width:100%!important;padding:8px!important;font-size:13px!important;box-sizing:border-box!important}
+ #sidebar .add-btn,#sidebar .permanent-add{display:block!important;width:92px!important;min-width:92px!important;max-width:92px!important;padding:6px 5px!important;font-size:12px!important;white-space:normal!important;line-height:1.25!important;box-sizing:border-box!important}
+}
+@media(max-width:600px){
+ #sidebar{width:min(86vw,330px)!important}
+ #sidebar .side-body{padding-left:12px!important;padding-right:12px!important}
+ #sidebar .add-row{grid-template-columns:minmax(0,1fr) 84px!important;gap:5px!important}
+ #sidebar .add-btn,#sidebar .permanent-add{width:84px!important;min-width:84px!important;max-width:84px!important;font-size:11px!important}
+}
+
+
+/* ===== Exact insertion-button alignment ===== */
+/* PC: the hover target spans each train boundary; button center is exactly on the vertical rule. */
+@media(min-width:951px){
+ .mobile-insert-rail{display:none!important}
+ .train-col,.train-data-cell{position:relative!important;overflow:visible!important}
+ .train-edge-zone{display:flex!important;position:absolute!important;top:0!important;right:-9px!important;left:auto!important;width:18px!important;height:100%!important;align-items:center!important;justify-content:center!important;z-index:55!important;pointer-events:auto!important}
+ .train-edge-zone.start{left:-9px!important;right:auto!important}
+ .train-edge-zone button{position:absolute!important;top:50%!important;left:50%!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;padding:0!important;transform:translate(-50%,-50%) scale(.72)!important;font-size:11px!important;line-height:14px!important;opacity:0!important;border-radius:2px!important}
+ .train-edge-zone:hover button,.train-edge-zone button:focus-visible{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
+}
+/* Mobile/tablet: controls sit just outside the table, centered on the same vertical boundaries. */
+@media(max-width:950px){
+ #view-down,#view-up{position:relative!important;overflow-x:auto!important;overflow-y:visible!important;padding-top:12px!important}
+ .paper-table .train-edge-zone{display:none!important}
+ .mobile-insert-rail{display:block!important;position:absolute!important;top:3px!important;left:0!important;bottom:auto!important;height:18px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:180!important}
+ .mobile-insert-rail:before{display:none!important}
+ .mobile-insert-rail button{position:absolute!important;top:0!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;margin:0!important;padding:0!important;transform:translateX(-50%)!important;border:1px solid var(--accent)!important;background:var(--bg2)!important;color:var(--accent)!important;font-size:10px!important;font-weight:800!important;line-height:13px!important;border-radius:2px!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;pointer-events:auto!important}
+}
+
+
+/* Route-symbol legend */
+.diagram-route-legend{position:absolute;left:112px;top:48px;z-index:4;padding:5px 8px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:11px;font-weight:700}.diagram-route-legend .dash-sample{display:inline-block;width:28px;margin:0 6px;border-top:2px dashed currentColor;vertical-align:middle}
+@media(max-width:600px){.diagram-route-legend{left:8px;top:96px}}
+@media print{.diagram-route-legend{display:none!important}}
+
+/* ===== PC station-toggle visibility ===== */
+@media (min-width:951px){
+ #editorMenuToggle{display:none!important}
+ #toolbar{grid-template-columns:minmax(150px,210px) 60px 66px!important}
+ #sidebar{display:flex!important;transform:none!important}
+ #workspace>#sidebar{width:var(--sidebar-width,260px)!important;flex:0 0 var(--sidebar-width,260px)!important;min-width:190px!important;border-right:1px solid var(--border2)!important}
+ #sidebarResizer{display:block!important}
+}
+@media (max-width:950px){#editorMenuToggle{display:flex!important}}
 
 </style></head>
 <body data-theme="light">
@@ -495,7 +604,7 @@ body.exporting .train-edge-zone,body.exporting .final-add-col,body.exporting .st
 <option selected="" value="full">種別＋列車名</option>
 </select>
 </div>
-<canvas id="diagramCanvas"></canvas>
+<div class="diagram-route-legend no-print"><span class="dash-sample"></span>|| 他線経由（衝突判定対象外）　／　＝ この駅止まり</div><canvas id="diagramCanvas"></canvas>
 </div>
 </div>
 </div>
@@ -532,7 +641,7 @@ body.exporting .train-edge-zone,body.exporting .final-add-col,body.exporting .st
 <button class="key-btn" id="btn-sc-other" onkeydown="captureKey(event, 'other')"></button>
 </div>
 <div class="setting-row">
-<span>＝ (経由しない):</span>
+<span>＝ (この駅止まり):</span>
 <button class="key-btn" id="btn-sc-stop" onkeydown="captureKey(event, 'stop')"></button>
 </div>
 <div class="setting-row">
@@ -823,10 +932,10 @@ function initSidebarResizer(){
  handle.addEventListener('pointerdown',e=>{if(window.matchMedia('(max-width:950px)').matches||sidebar.classList.contains('collapsed'))return;dragging=true;startX=e.clientX;startWidth=sidebar.getBoundingClientRect().width;handle.classList.add('dragging');document.body.classList.add('resizing-panes');window.addEventListener('pointermove',move);window.addEventListener('pointerup',stop);e.preventDefault();});
  handle.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();applyWidth(sidebar.getBoundingClientRect().width+(e.key==='ArrowRight'?20:-20));}});
 }
-function initEditorMenuState(){const sidebar=document.getElementById('sidebar'),btn=document.getElementById('editorMenuToggle');const desktop=!window.matchMedia('(max-width:950px)').matches;const open=desktop&&!sidebar.classList.contains('collapsed');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'駅設定を閉じる':'駅設定を開く');}
+function initEditorMenuState(){const sidebar=document.getElementById('sidebar'),btn=document.getElementById('editorMenuToggle');const desktop=!window.matchMedia('(max-width:950px)').matches;if(desktop){sidebar.classList.remove('collapsed','open');btn.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-hidden','true');}else{btn.removeAttribute('aria-hidden');const open=sidebar.classList.contains('open');btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'駅設定を閉じる':'駅設定を開く');}}
 function toggleSidebar(){
   const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('mobileOverlay'),btn=document.getElementById('editorMenuToggle');
-  const mobile=window.matchMedia('(max-width:950px)').matches;
+  const mobile=window.matchMedia('(max-width:950px)').matches;if(!mobile)return;
   let open;
   if(mobile){open=sidebar.classList.toggle('open');overlay.classList.toggle('show',open);}else{sidebar.classList.toggle('collapsed');open=!sidebar.classList.contains('collapsed');}
   btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'駅設定を閉じる':'駅設定を開く');
@@ -864,8 +973,7 @@ function openColorPicker(e, trainId) {
   picker.style.top = (rect.bottom + window.scrollY + 5) + 'px'; picker.style.left = (rect.left + window.scrollX - 20) + 'px';
 }
 
-function getDefaultTrackType(){try{const saved=JSON.parse(localStorage.getItem(EDITOR_SETTINGS_KEY)||'{}');const value=saved.defaultTrackType||editorSettings.defaultTrackType||'single';return value==='double'?'double':'single';}catch(_){return editorSettings.defaultTrackType==='double'?'double':'single';}}
-  function createStationInsertControl(index){
+function createStationInsertControl(index){
     const wrap=document.createElement('div'); wrap.className='station-insert-wrap';
     wrap.innerHTML='<span class="station-insert-line"></span><button type="button" class="station-insert-btn" aria-label="この位置に駅を追加">＋</button><span class="station-insert-line"></span>';
     wrap.querySelector('button').onclick=()=>insertStationAt(index); return wrap;
@@ -885,7 +993,7 @@ function getDefaultTrackType(){try{const saved=JSON.parse(localStorage.getItem(E
   }
   function insertStationAt(index){
   const safeIndex=Math.max(0,Math.min(Number(index),project.stations.length));
-  project.stations.splice(safeIndex,0,{name:'新しい駅',trackType:getDefaultTrackType()});
+  project.stations.splice(safeIndex,0,{name:'新しい駅',trackType:editorSettings.defaultTrackType||'single'});
   project.trains.forEach(tr=>{if(!Array.isArray(tr.times))tr.times=[];tr.times.splice(safeIndex,0,{arr:'',dep:''});});
   saveProject(true);pushHistory();renderAll();
   requestAnimationFrame(()=>{const inputs=document.querySelectorAll('#stationList .station-input');const target=inputs[safeIndex];if(target){target.focus();target.select();}});
@@ -894,7 +1002,7 @@ function getDefaultTrackType(){try{const saved=JSON.parse(localStorage.getItem(E
 function addStation(){
   const inp = document.getElementById('newStationInput'); const name = inp.value.trim(); 
   if(!name) return;
-  project.stations.push({name:name,trackType:getDefaultTrackType()});
+  project.stations.push({name:name,trackType:editorSettings.defaultTrackType||'single'});
   project.trains.forEach(tr => tr.times.push({arr:'', dep:''}));
   inp.value = ''; renderAll(); saveProject(true); pushHistory(); inp.focus();
 }
@@ -928,7 +1036,6 @@ function updateTrain(id, key, val) {
 }
 
 function copyTrain(id){const t=project.trains.find(x=>x.id===id);if(!t)return;copiedTrain=JSON.parse(JSON.stringify(t));copiedTrainId=id;renderTimetables();showToast(`列車「${t.name||t.id}」をコピーしました`);}
-  function clearCopiedTrain(showMessage=true){if(!copiedTrain&&!copiedTrainId)return;copiedTrain=null;copiedTrainId=null;renderTimetables();if(showMessage)showToast('コピー状態を解除しました');}
 function pasteTrain(id){if(!copiedTrain){showActionDialog({type:'paste',title:'列車を貼り付けられません',message:'先にコピーする列車を選択してください。',confirmText:'閉じる',hideCancel:true,onConfirm:()=>{}});return;}const target=project.trains.find(x=>x.id===id);if(!target)return;showActionDialog({type:'paste',title:'列車を貼り付け',message:`「${target.name||target.id}」をコピーした列車の内容で上書きします。`,confirmText:'貼り付け',onConfirm:()=>{const keepId=target.id,keepDir=target.dir;Object.assign(target,JSON.parse(JSON.stringify(copiedTrain)),{id:keepId,dir:keepDir});saveProject(true);pushHistory();renderAll();}});}
 function pasteTrainAt(dir,dirIndex){if(!copiedTrain){addTrain(dir,dirIndex);return;}const t=JSON.parse(JSON.stringify(copiedTrain));t.id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);t.dir=dir;t.times=(t.times||[]).slice(0,project.stations.length);while(t.times.length<project.stations.length)t.times.push({arr:'',dep:''});const same=project.trains.filter(x=>x.dir===dir);const anchor=same[dirIndex];const globalIndex=anchor?project.trains.indexOf(anchor):project.trains.length;project.trains.splice(globalIndex,0,t);saveProject(true);pushHistory();renderAll();}
   function showToast(message){let el=document.getElementById('editorToast');if(!el){el=document.createElement('div');el.id='editorToast';el.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12000;background:#202020;color:#fff;padding:10px 16px;border-radius:6px!important;font-weight:700';document.body.appendChild(el);}el.textContent=message;el.hidden=false;clearTimeout(el._timer);el._timer=setTimeout(()=>el.hidden=true,1800);}
@@ -965,7 +1072,18 @@ function dragTrainDrop(e, targetId) {
   renderAll();
 }
 
-function renderTimetables(){ renderTable('down'); renderTable('up'); }
+
+function renderMobileInsertRail(dir){
+ const wrapper=document.getElementById('view-'+dir),table=document.getElementById('tt-'+dir);if(!wrapper||!table)return;
+ wrapper.querySelector('.mobile-insert-rail')?.remove();if(!window.matchMedia('(max-width:950px)').matches)return;
+ const rail=document.createElement('div');rail.className='mobile-insert-rail no-print';rail.setAttribute('aria-label','列車を挿入');
+ const headers=[...table.querySelectorAll('thead tr:first-child th.train-col')];rail.style.width=table.offsetWidth+'px';
+ const add=(x,index)=>{const b=document.createElement('button');b.type='button';b.textContent='＋';b.style.left=Math.round(x)+'px';b.setAttribute('aria-label',`${index}番目の位置に列車を追加`);b.onclick=()=>insertNewTrainAt(dir,index);rail.appendChild(b);};
+ if(headers.length){add(headers[0].offsetLeft,0);headers.forEach((h,i)=>add(h.offsetLeft+h.offsetWidth,i+1));}
+ else{const type=table.querySelector('thead tr:first-child th.st-type');add(type?type.offsetLeft+type.offsetWidth:120,0);}
+ wrapper.appendChild(rail);
+}
+function renderTimetables(){renderTable('down');renderTable('up');requestAnimationFrame(()=>{renderMobileInsertRail('down');renderMobileInsertRail('up');});}
 function pasteCopiedTrainAtEnd(dir){
   if(!copiedTrain){showActionDialog({type:'paste',title:'貼り付ける列車がありません',message:'先に時刻表の列車をコピーしてください。',confirmText:'閉じる',hideCancel:true,onConfirm:()=>{}});return;}
   const same=project.trains.filter(t=>t.dir===dir);const localIndex=same.length;const t=JSON.parse(JSON.stringify(copiedTrain));t.id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);t.dir=dir;t.times=(t.times||[]).slice(0,project.stations.length);while(t.times.length<project.stations.length)t.times.push({arr:'',dep:''});const last=same[same.length-1];const globalIndex=last?project.trains.indexOf(last)+1:project.trains.length;project.trains.splice(globalIndex,0,t);saveProject(true);pushHistory();renderAll();showToast('コピーした列車を末尾に貼り付けました');}
@@ -980,7 +1098,7 @@ function renderTable(dir){
  thead+='<tr><th class="st-col">種別</th><th class="st-type"></th>'+trains.map((t,i)=>`<th class="train-col" data-train-id="${t.id}"><textarea class="th-input th-type-input" placeholder="普通" onchange="updateTrain('${t.id}','type',this.value)">${esc(t.type)}</textarea>${trainEdgeZone(dir,i+1)}</th>`).join('')+'<th class="terminal-action-col no-print terminal-empty"></th></tr>';
  thead+='<tr><th class="st-col">列車名</th><th class="st-type"></th>'+trains.map((t,i)=>`<th class="train-col" data-train-id="${t.id}"><textarea class="th-input th-name-input" placeholder="列車名" onchange="updateTrain('${t.id}','name',this.value)">${esc(t.name)}</textarea>${trainEdgeZone(dir,i+1)}</th>`).join('')+'<th class="terminal-action-col no-print terminal-empty"></th></tr></thead>';
  let tbody='<tbody>';const display=dir==='down'?stations.map((s,i)=>({s,i})):[...stations].map((s,i)=>({s,i})).reverse();
- display.forEach(({s,i})=>{const ra=i*2,rd=i*2+1;tbody+=`<tr><th class="st-col">${esc(s.name)}</th><th class="st-type">着</th>`;trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA===''),edge=trainEdgeZone(dir,ti+1);if(full){const pm=pA?vA:vD;tbody+=`<td class="train-data-cell" data-train-id="${t.id}" rowspan="2"><input class="time-input pass" data-tid="${t.id}" data-rid="${ra}" value="${pm}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;}else tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pA?'pass':''}" data-tid="${t.id}" data-rid="${ra}" value="${vA}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;});tbody+='<td class="terminal-action-col no-print terminal-empty"></td></tr><tr><th class="st-col"></th><th class="st-type">発</th>';trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA==='');if(!full)tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pD?'pass':''}" data-tid="${t.id}" data-rid="${rd}" value="${vD}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'dep',this)">${trainEdgeZone(dir,ti+1)}</td>`;});tbody+='<td class="terminal-action-col no-print terminal-empty"></td></tr>';});table.innerHTML=thead+tbody+'</tbody>';applyCopiedTrainOutline(table,trains);
+ display.forEach(({s,i})=>{const ra=i*2,rd=i*2+1;tbody+=`<tr><th class="st-col">${esc(s.name)}</th><th class="st-type">着</th>`;trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA===''),edge=trainEdgeZone(dir,ti+1);if(full){const pm=pA?vA:vD;tbody+=`<td class="train-data-cell" data-train-id="${t.id}" rowspan="2"><input class="time-input pass" data-tid="${t.id}" data-rid="${ra}" value="${pm}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;}else tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pA?'pass':''}" data-tid="${t.id}" data-rid="${ra}" value="${vA}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'arr',this)">${edge}</td>`;});tbody+='<td class="terminal-action-col no-print terminal-empty" rowspan="2"></td></tr><tr><th class="st-col"></th><th class="st-type">発</th>';trains.forEach((t,ti)=>{const vA=t.times[i]?.arr||'',vD=t.times[i]?.dep||'',pA=PASS_MARKS.includes(vA),pD=PASS_MARKS.includes(vD),full=(pA&&pD)||(pA&&vD==='')||(pD&&vA==='');if(!full)tbody+=`<td class="train-data-cell" data-train-id="${t.id}"><input class="time-input ${pD?'pass':''}" data-tid="${t.id}" data-rid="${rd}" value="${vD}" onfocus="this.dataset.old=this.value" onchange="updateTime('${t.id}',${i},'dep',this)">${trainEdgeZone(dir,ti+1)}</td>`;});tbody+='</tr>';});table.innerHTML=thead+tbody+'</tbody>';applyCopiedTrainOutline(table,trains);
 }
 function updateTime(id, stIdx, key, inputEl){
   const t = project.trains.find(x=>x.id===id); if(!t) return;
@@ -1037,15 +1155,59 @@ const canvas=document.getElementById('diagramCanvas');
 const ctx=canvas.getContext('2d');
 const D = { paddingLeft:100, paddingTop:60, paddingRight:40, paddingBottom:40, hourW:200, stationH:70, startHour:4, endHour:25 };
 
-function drawDiagram(){
-    const stations=project.stations||[],trains=project.trains||[],diagramW=(D.endHour-D.startHour)*D.hourW*zoom,diagramH=Math.max(1,stations.length-1)*D.stationH*zoom,viewEl=document.getElementById('view-diagram');canvas.style.display='none';const totalW=Math.max(D.paddingLeft+diagramW+D.paddingRight,viewEl.clientWidth),totalH=Math.max(D.paddingTop+diagramH+D.paddingBottom,viewEl.clientHeight);canvas.style.display='block';canvas.width=totalW;canvas.height=totalH;const cBg=cssVar('--bg'),cBg2=cssVar('--bg2'),cText=cssVar('--text'),cText2=cssVar('--text2'),cBorder=cssVar('--border');ctx.fillStyle=cBg;ctx.fillRect(0,0,totalW,totalH);ctx.fillStyle=cBg2;ctx.fillRect(0,0,D.paddingLeft,totalH);
-    for(let h=D.startHour;h<=D.endHour;h++){const x=D.paddingLeft+(h*60-D.startHour*60)*(D.hourW*zoom/60);ctx.strokeStyle=h%6===0?cBorder:cssVar('--border2');ctx.lineWidth=h%6===0?2:1;ctx.beginPath();ctx.moveTo(x,D.paddingTop-20);ctx.lineTo(x,totalH-D.paddingBottom);ctx.stroke();if(h<D.endHour){const xh=D.paddingLeft+((h*60+30)-D.startHour*60)*(D.hourW*zoom/60);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(xh,D.paddingTop);ctx.lineTo(xh,totalH-D.paddingBottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cText2;ctx.font=`bold ${Math.round(14*zoom)}px monospace`;ctx.textAlign='center';ctx.fillText(String(h%24).padStart(2,'0'),x,D.paddingTop-7);}}
-    stations.forEach((s,si)=>{const y=D.paddingTop+si*D.stationH*zoom;ctx.strokeStyle=(si===0||si===stations.length-1)?cBorder:cssVar('--border2');ctx.beginPath();ctx.moveTo(D.paddingLeft,y);ctx.lineTo(D.paddingLeft+diagramW,y);ctx.stroke();ctx.fillStyle=cText;ctx.font=`bold ${Math.round(14*zoom)}px sans-serif`;ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(s.name,D.paddingLeft-12,y);});
-    const drawnLines=[],drawnLabels=[],labelMode=document.getElementById('diagramLabelMode')?.value||'full';
-    trains.forEach(tr=>{const ordered=[];const seq=tr.dir==='down'?[...stations.keys()]:[...stations.keys()].reverse();seq.forEach(si=>{const td=tr.times[si]||{},nonRoute=td.arr==='＝'||td.dep==='＝',arr=timeToMin(td.arr),dep=timeToMin(td.dep),m=dep??arr;if(m!==null)ordered.push({t:m,x:D.paddingLeft+(m-D.startHour*60)*(D.hourW*zoom/60),y:D.paddingTop+si*D.stationH*zoom,stIdx:si,nonRoute:false});else if(nonRoute)ordered.push({stIdx:si,y:D.paddingTop+si*D.stationH*zoom,nonRoute:true});});const timed=ordered.filter(p=>p.t!=null);if(timed.length<2)return;let prev=timed[0];for(let n=1;n<timed.length;n++){const next=timed[n],a=Math.min(prev.stIdx,next.stIdx),b=Math.max(prev.stIdx,next.stIdx),hasNonRoute=ordered.some(p=>p.nonRoute&&p.stIdx>=a&&p.stIdx<=b);ctx.strokeStyle=tr.color;ctx.lineWidth=2*zoom;ctx.setLineDash(hasNonRoute?[8*zoom,6*zoom]:[]);ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(next.x,next.y);ctx.stroke();ctx.setLineDash([]);if(!hasNonRoute&&prev.y!==next.y)drawnLines.push({train:tr,p1:prev,p2:next});prev=next;}if(labelMode!=='none'){const text=labelMode==='name'?tr.name:((tr.type||'')+' '+(tr.name||'')).trim();if(text){const p=timed[0];ctx.font=`bold ${Math.round(12*zoom)}px sans-serif`;ctx.fillStyle=tr.color;ctx.textAlign='left';ctx.fillText(text,p.x+4,p.y-7);}}});
-    const collisionToggle=document.getElementById('collisionToggle'),alertEl=document.getElementById('collisionAlert');if(collisionToggle?.checked){const list=[];for(let a=0;a<drawnLines.length;a++)for(let b=a+1;b<drawnLines.length;b++){const A=drawnLines[a],B=drawnLines[b];if(A.train.id===B.train.id)continue;const den=(A.p1.x-A.p2.x)*(B.p1.y-B.p2.y)-(A.p1.y-A.p2.y)*(B.p1.x-B.p2.x);if(!den)continue;const t=((A.p1.x-B.p1.x)*(B.p1.y-B.p2.y)-(A.p1.y-B.p1.y)*(B.p1.x-B.p2.x))/den,u=-((A.p1.x-A.p2.x)*(A.p1.y-B.p1.y)-(A.p1.y-A.p2.y)*(A.p1.x-B.p1.x))/den;if(t>0&&t<1&&u>0&&u<1){const x=A.p1.x+t*(A.p2.x-A.p1.x),y=A.p1.y+t*(A.p2.y-A.p1.y),si=Math.max(0,Math.min(stations.length-2,Math.floor((y-D.paddingTop)/(D.stationH*zoom)))),track=stations[si]?.trackType||'single';if(track==='double'&&A.train.dir!==B.train.dir)continue;const key=[A.train.id,B.train.id].sort().join('-')+'-'+si;if(list.some(x=>x.key===key))continue;list.push({key,st1:stations[si]?.name||'',st2:stations[si+1]?.name||'',trA:A.train,trB:B.train});ctx.fillStyle='rgba(220,38,38,.85)';ctx.beginPath();ctx.arc(x,y,6*zoom,0,Math.PI*2);ctx.fill();}}if(list.length){alertEl.innerHTML=`<div style="font-weight:bold;margin-bottom:8px">△ 衝突警告 (${list.length}件)</div><ul>${list.map(c=>`<li><b>${esc(c.st1)}〜${esc(c.st2)}</b><br>${esc(c.trA.name||c.trA.id)} と ${esc(c.trB.name||c.trB.id)}</li>`).join('')}</ul>`;alertEl.style.display='block';}else alertEl.style.display='none';}else if(alertEl)alertEl.style.display='none';
+function buildTrainDiagramSegments(tr,stations){
+  const seq=tr.dir==='down'?[...stations.keys()]:[...stations.keys()].reverse();
+  const events=[];
+  for(const si of seq){
+    const td=tr.times[si]||{};
+    const isStop=td.arr==='＝'||td.dep==='＝';
+    const isOther=td.arr==='||'||td.dep==='||';
+    const arr=timeToMin(td.arr),dep=timeToMin(td.dep),m=dep??arr;
+    if(isStop){
+      // 「＝」はこの駅止まり。到着時刻が同じ駅にある場合は、まず終着駅の点を作ってから終了する。
+      // 到着時刻が未入力の場合も、直前の時刻を仮の到着時刻として駅位置まで線を到達させる。
+      const previousTimed=[...events].reverse().find(e=>e.kind==='timed');
+      const terminalTime=m!==null?m:(previousTimed?previousTimed.t:null);
+      if(terminalTime!==null)events.push({kind:'timed',t:terminalTime,stIdx:si,terminal:true});
+      events.push({kind:'stop',stIdx:si});
+      break;
+    }
+    if(m!==null)events.push({kind:'timed',t:m,stIdx:si});
+    else if(isOther)events.push({kind:'other',stIdx:si});
+    else if(td.arr==='レ'||td.dep==='レ')events.push({kind:'pass',stIdx:si});
   }
-  function zoomIn(){ zoom=Math.min(zoom*1.25,3); drawDiagram(); }
+  // 通過駅「レ」に時刻がなくても、前後の実時刻から線形補間して実線区間を作る。
+  for(let i=0;i<events.length;i++){
+    if(events[i].kind!=='pass')continue;
+    let prev=null,next=null;
+    for(let j=i-1;j>=0;j--){if(events[j].kind==='other'||events[j].kind==='stop')break;if(events[j].kind==='timed'){prev=events[j];break;}}
+    for(let j=i+1;j<events.length;j++){if(events[j].kind==='other'||events[j].kind==='stop')break;if(events[j].kind==='timed'){next=events[j];break;}}
+    if(prev&&next){const span=Math.abs(next.stIdx-prev.stIdx)||1,part=Math.abs(events[i].stIdx-prev.stIdx);events[i]={...events[i],kind:'timed',t:prev.t+(next.t-prev.t)*(part/span),syntheticPass:true};}
+    else if(prev){events[i]={...events[i],kind:'timed',t:prev.t,syntheticPass:true};}
+  }
+  const segments=[];let previousTimed=null;let crossedOther=false;
+  for(const event of events){
+    if(event.kind==='other'){if(previousTimed)crossedOther=true;continue;}
+    if(event.kind==='stop')break;
+    if(event.kind==='timed'){
+      if(previousTimed)segments.push({from:previousTimed,to:event,dashed:crossedOther});
+      previousTimed=event;crossedOther=false;
+    }
+  }
+  return {events,segments,timed:events.filter(e=>e.kind==='timed')};
+}
+function drawDiagram(){
+  const stations=project.stations||[],trains=project.trains||[],diagramW=(D.endHour-D.startHour)*D.hourW*zoom,diagramH=Math.max(1,stations.length-1)*D.stationH*zoom,viewEl=document.getElementById('view-diagram');canvas.style.display='none';const totalW=Math.max(D.paddingLeft+diagramW+D.paddingRight,viewEl.clientWidth),totalH=Math.max(D.paddingTop+diagramH+D.paddingBottom,viewEl.clientHeight);canvas.style.display='block';const dpr=Math.min(window.devicePixelRatio||1,3);canvas.style.width=totalW+'px';canvas.style.height=totalH+'px';canvas.width=Math.round(totalW*dpr);canvas.height=Math.round(totalH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;const cBg=cssVar('--bg'),cBg2=cssVar('--bg2'),cText=cssVar('--text'),cText2=cssVar('--text2'),cBorder=cssVar('--border');ctx.fillStyle=cBg;ctx.fillRect(0,0,totalW,totalH);ctx.fillStyle=cBg2;ctx.fillRect(0,0,D.paddingLeft,totalH);
+  for(let h=D.startHour;h<=D.endHour;h++){const x=D.paddingLeft+(h*60-D.startHour*60)*(D.hourW*zoom/60);ctx.strokeStyle=h%6===0?cBorder:cssVar('--border2');ctx.lineWidth=h%6===0?2:1;ctx.beginPath();ctx.moveTo(x,D.paddingTop-20);ctx.lineTo(x,totalH-D.paddingBottom);ctx.stroke();if(h<D.endHour){const xh=D.paddingLeft+((h*60+30)-D.startHour*60)*(D.hourW*zoom/60);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(xh,D.paddingTop);ctx.lineTo(xh,totalH-D.paddingBottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cText2;ctx.font=`bold ${Math.round(14*zoom)}px monospace`;ctx.textAlign='center';ctx.fillText(String(h%24).padStart(2,'0'),x,D.paddingTop-7);}}
+  stations.forEach((st,si)=>{const y=D.paddingTop+si*D.stationH*zoom;ctx.strokeStyle=(si===0||si===stations.length-1)?cBorder:cssVar('--border2');ctx.beginPath();ctx.moveTo(D.paddingLeft,y);ctx.lineTo(D.paddingLeft+diagramW,y);ctx.stroke();ctx.fillStyle=cText;ctx.font=`bold ${Math.round(14*zoom)}px sans-serif`;ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(st.name,D.paddingLeft-12,y);});
+  const drawnLines=[],labelMode=document.getElementById('diagramLabelMode')?.value||'full';
+  trains.forEach(tr=>{const model=buildTrainDiagramSegments(tr,stations);const point=e=>({t:e.t,x:D.paddingLeft+(e.t-D.startHour*60)*(D.hourW*zoom/60),y:D.paddingTop+e.stIdx*D.stationH*zoom,stIdx:e.stIdx});
+    model.segments.forEach(seg=>{const p1=point(seg.from),p2=point(seg.to);ctx.strokeStyle=tr.color;ctx.lineWidth=2*zoom;ctx.setLineDash(seg.dashed?[8*zoom,6*zoom]:[]);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.setLineDash([]);if(!seg.dashed&&p1.y!==p2.y)drawnLines.push({train:tr,p1,p2});});
+    if(labelMode!=='none'&&model.timed.length){const text=labelMode==='name'?tr.name:((tr.type||'')+' '+(tr.name||'')).trim();if(text){const p=point(model.timed[0]);ctx.font=`bold ${Math.round(12*zoom)}px sans-serif`;ctx.fillStyle=tr.color;ctx.textAlign='left';ctx.fillText(text,p.x+4,p.y-7);}}
+  });
+  const collisionToggle=document.getElementById('collisionToggle'),alertEl=document.getElementById('collisionAlert');if(collisionToggle?.checked){const list=[];for(let a=0;a<drawnLines.length;a++)for(let b=a+1;b<drawnLines.length;b++){const A=drawnLines[a],B=drawnLines[b];if(A.train.id===B.train.id)continue;const den=(A.p1.x-A.p2.x)*(B.p1.y-B.p2.y)-(A.p1.y-A.p2.y)*(B.p1.x-B.p2.x);if(!den)continue;const t=((A.p1.x-B.p1.x)*(B.p1.y-B.p2.y)-(A.p1.y-B.p1.y)*(B.p1.x-B.p2.x))/den,u=-((A.p1.x-A.p2.x)*(A.p1.y-B.p1.y)-(A.p1.y-A.p2.y)*(A.p1.x-B.p1.x))/den;if(t>0&&t<1&&u>0&&u<1){const x=A.p1.x+t*(A.p2.x-A.p1.x),y=A.p1.y+t*(A.p2.y-A.p1.y),si=Math.max(0,Math.min(stations.length-2,Math.floor((y-D.paddingTop)/(D.stationH*zoom)))),track=stations[si]?.trackType||'single';if(track==='double'&&A.train.dir!==B.train.dir)continue;const key=[A.train.id,B.train.id].sort().join('-')+'-'+si;if(list.some(item=>item.key===key))continue;list.push({key,st1:stations[si]?.name||'',st2:stations[si+1]?.name||'',trA:A.train,trB:B.train});ctx.fillStyle='rgba(220,38,38,.85)';ctx.beginPath();ctx.arc(x,y,6*zoom,0,Math.PI*2);ctx.fill();}}if(list.length){alertEl.innerHTML=`<div style="font-weight:bold;margin-bottom:8px">△ 衝突警告 (${list.length}件)</div><ul>${list.map(c=>`<li><b>${esc(c.st1)}〜${esc(c.st2)}</b><br>${esc(c.trA.name||c.trA.id)} と ${esc(c.trB.name||c.trB.id)}</li>`).join('')}</ul>`;alertEl.style.display='block';}else alertEl.style.display='none';}else if(alertEl)alertEl.style.display='none';
+}
+function zoomIn(){ zoom=Math.min(zoom*1.25,3); drawDiagram(); }
 function zoomOut(){ zoom=Math.max(zoom/1.25,0.4); drawDiagram(); }
 function resetZoom(){ zoom=1; drawDiagram(); }
 function cssVar(name){ return getComputedStyle(document.body).getPropertyValue(name).trim(); }
@@ -1095,21 +1257,17 @@ function closeMobileTools(){const m=document.getElementById('mobileToolMenu'),b=
 function syncCollisionToggle(checked){syncCollisionControls(checked);drawDiagram();}
 document.addEventListener('click',function(e){const m=document.getElementById('mobileToolMenu'),b=document.getElementById('mobileMoreButton');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))closeMobileTools();});
 
-
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&copiedTrainId){e.preventDefault();clearCopiedTrain();}});
-document.addEventListener('pointerup',function(e){
-  if(!copiedTrainId||!window.matchMedia('(hover:none),(pointer:coarse)').matches)return;
-  const insideCopied=e.target.closest(`[data-train-id="${copiedTrainId}"]`);
-  const copyAction=e.target.closest('.train-actions,.terminal-actions,.action-dialog,.mobile-tool-menu,#quick-input-menu,#colorPicker');
-  if(!insideCopied&&!copyAction)clearCopiedTrain(false);
-});
 document.addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){
     e.preventDefault();undo();showToast('元に戻しました');
   }
 });
 
+function updateViewportMetrics(){document.documentElement.style.setProperty('--app-vh',(window.visualViewport?.height||window.innerHeight)+'px');}
+updateViewportMetrics();window.visualViewport?.addEventListener('resize',updateViewportMetrics);window.addEventListener('orientationchange',()=>setTimeout(()=>{updateViewportMetrics();renderMobileInsertRail('down');renderMobileInsertRail('up');if(currentView==='diagram')drawDiagram();},120));
 window.addEventListener('beforeprint',()=>document.body.classList.add('exporting'));
 window.addEventListener('afterprint',()=>document.body.classList.remove('exporting'));
+document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>{const v=tab.dataset.view;if(v==='down'||v==='up')requestAnimationFrame(()=>renderMobileInsertRail(v));}));
+window.addEventListener('resize',()=>{if(window.matchMedia('(max-width:950px)').matches)requestAnimationFrame(()=>{renderMobileInsertRail('down');renderMobileInsertRail('up');});});
 </script></body>
 </html>
